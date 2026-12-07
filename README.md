@@ -54,5 +54,3 @@ bash docs/ubuntu.sh
 Run as a regular user with `sudo` access, without prefixing the command with `sudo`. Type `y` and press Enter to confirm installation. Review package transactions before confirming; Fedora's codec installation may replace conflicting packages.
 
 **Validation:** Bash syntax and ShellCheck passed on both scripts. Fedora RPM and Flathub availability checked; Ubuntu APT availability not fully verified. Clean installations have not been tested.
-
-Developed with ChatGPT assistance.

@@ -54,5 +54,3 @@ bash docs/ubuntu.sh
 Execute como usuário comum com acesso ao `sudo`, sem usar `sudo` antes do comando. Digite `y` e pressione Enter para confirmar o início da instalação. Revise as transações de pacotes antes de confirmar; a instalação de codecs no Fedora pode substituir pacotes conflitantes.
 
 **Validação:** sintaxe Bash e ShellCheck aprovados nos dois scripts. Disponibilidade de RPMs Fedora e aplicativos Flathub verificada; pacotes APT Ubuntu não totalmente verificados. Instalações limpas ainda não testadas.
-
-Desenvolvido com auxílio do ChatGPT.
