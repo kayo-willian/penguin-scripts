@@ -1,48 +1,31 @@
+<div align="center">
+
 # Penguin Setup
 
-[Português (Brasil)](README.pt-BR.md)
+Personal Linux desktop post-installation scripts.
 
-Personal Linux post-installation scripts for rebuilding my desktop environment after a fresh installation.
+![Bash](https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white)
+![Fedora 45](https://img.shields.io/badge/Fedora-45-294172?style=flat-square&logo=fedora&logoColor=white)
+![Ubuntu 26.04 LTS](https://img.shields.io/badge/Ubuntu-26.04%20LTS-E95420?style=flat-square&logo=ubuntu&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-2563EB?style=flat-square)](LICENSE)
 
-## Supported targets
+[Português (Brasil)](README.pt-BR.md) · [Documentation](docs/README.md)
 
-- Fedora 45 Workstation
-- Ubuntu 26.04 LTS (amd64)
+</div>
 
-## Features
+## Quick start
 
-- Networking and troubleshooting tools
-- Development tools
-- Docker, Podman and virtualisation
-- Desktop applications
-- Flatpak applications
-- Multimedia codecs
-- Distribution-specific repositories
-
-## Usage
-
-Clone the repository:
-
+```bash
 git clone https://github.com/kayo-willian/penguin-setup.git
 cd penguin-setup
+```
 
-Run the appropriate script as a regular user:
+| Target | Command |
+| --- | --- |
+| Fedora 45 Workstation | `bash fedora.sh` |
+| Ubuntu 26.04 LTS (amd64) | `bash ubuntu.sh` |
 
-- Fedora: `bash fedora.sh`
-- Ubuntu: `bash ubuntu.sh`
+Run only the script for your distribution as a regular user. Review package transactions before confirming.
 
-Review package transactions before confirming them.
-The Fedora codec installation may replace conflicting packages.
+**Status:** Bash syntax and ShellCheck passed; full clean installations have not been tested. See the [validation and setup notes](docs/README.md).
 
-## Validation
-
-- Bash syntax: passed on both scripts.
-- ShellCheck: passed on both scripts.
-- Fedora RPM availability: verified.
-- Flathub application availability: verified.
-- Ubuntu package availability: not fully verified.
-- Full clean installation: not tested.
-
-## License
-
-MIT

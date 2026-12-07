@@ -1,48 +1,31 @@
+<div align="center">
+
 # Penguin Setup
 
-[English](README.md)
+Scripts pessoais de pós-instalação do desktop Linux.
 
-Scripts pessoais de pós-instalação Linux para reconstruir meu ambiente desktop após uma instalação limpa.
+![Bash](https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white)
+![Fedora 45](https://img.shields.io/badge/Fedora-45-294172?style=flat-square&logo=fedora&logoColor=white)
+![Ubuntu 26.04 LTS](https://img.shields.io/badge/Ubuntu-26.04%20LTS-E95420?style=flat-square&logo=ubuntu&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-2563EB?style=flat-square)](LICENSE)
 
-## Sistemas-alvo
+[English](README.md) · [Documentação](docs/README.pt-BR.md)
 
-- Fedora 45 Workstation
-- Ubuntu 26.04 LTS (amd64)
+</div>
 
-## Recursos
+## Início rápido
 
-- Ferramentas de redes e diagnóstico
-- Ferramentas de desenvolvimento
-- Docker, Podman e virtualização
-- Aplicativos desktop
-- Aplicativos Flatpak
-- Codecs multimídia
-- Repositórios específicos de cada distribuição
-
-## Utilização
-
-Clone o repositório:
-
+```bash
 git clone https://github.com/kayo-willian/penguin-setup.git
 cd penguin-setup
+```
 
-Execute o script correspondente como usuário comum:
+| Sistema-alvo | Comando |
+| --- | --- |
+| Fedora 45 Workstation | `bash fedora.sh` |
+| Ubuntu 26.04 LTS (amd64) | `bash ubuntu.sh` |
 
-- Fedora: `bash fedora.sh`
-- Ubuntu: `bash ubuntu.sh`
+Execute apenas o script da sua distribuição como usuário comum. Revise as transações de pacotes antes de confirmar.
 
-Revise as transações de pacotes antes de confirmá-las.
-A instalação de codecs no Fedora pode substituir pacotes conflitantes.
+**Status:** sintaxe Bash e ShellCheck aprovados; instalações limpas completas ainda não testadas. Consulte as [notas de instalação e validação](docs/README.pt-BR.md).
 
-## Validação
-
-- Sintaxe Bash: aprovada nos dois scripts.
-- ShellCheck: aprovado nos dois scripts.
-- Disponibilidade dos RPMs no Fedora: verificada.
-- Disponibilidade dos aplicativos no Flathub: verificada.
-- Disponibilidade dos pacotes Ubuntu: não totalmente verificada.
-- Instalação completa em sistema limpo: não testada.
-
-## Licença
-
-MIT
