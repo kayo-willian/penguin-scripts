@@ -1,0 +1,21 @@
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*~
+
+# Local configuration
+.env
+.env.*
+
+# Editors
+.vscode/
+.idea/
+
+# Personal inventory
+inventory.txt
+penguin-setup-inventory.txt
