@@ -9,7 +9,7 @@ Personal Linux desktop post-installation scripts.
 ![Ubuntu 26.04 LTS](https://img.shields.io/badge/Ubuntu-26.04%20LTS-E95420?style=flat-square&logo=ubuntu&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2563EB?style=flat-square)](LICENSE)
 
-[Português (Brasil)](README.pt-BR.md) · [Documentation](docs/README.md)
+[Português (Brasil)](docs/pt-BR/README.md)
 
 </div>
 
@@ -22,10 +22,11 @@ cd penguin-setup
 
 | Target | Command |
 | --- | --- |
-| Fedora 45 Workstation | `bash fedora.sh` |
-| Ubuntu 26.04 LTS (amd64) | `bash ubuntu.sh` |
+| Fedora 45 Workstation | `bash docs/fedora.sh` |
+| Ubuntu 26.04 LTS (amd64) | `bash docs/ubuntu.sh` |
 
-Run only the script for your distribution as a regular user. Review package transactions before confirming.
+Run only the script for your distribution as a regular user. Review package transactions before confirming; Fedora's codec installation may replace conflicting packages.
 
-**Status:** Bash syntax and ShellCheck passed; full clean installations have not been tested. See the [validation and setup notes](docs/README.md).
+**Validation:** Bash syntax and ShellCheck passed on both scripts. Fedora RPM and Flathub availability checked; Ubuntu APT availability not fully verified. Clean installations have not been tested.
 
+Developed with ChatGPT assistance.
