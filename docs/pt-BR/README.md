@@ -15,6 +15,23 @@ Scripts pessoais de pós-instalação do desktop Linux.
 
 ## Início rápido
 
+Instale o Git, caso ainda não esteja disponível, usando o comando da sua distribuição:
+
+**Fedora:**
+
+```bash
+sudo dnf install git
+```
+
+**Ubuntu:**
+
+```bash
+sudo apt update
+sudo apt install git
+```
+
+Depois, clone o repositório:
+
 ```bash
 git clone https://github.com/kayo-willian/penguin-setup.git
 cd penguin-setup

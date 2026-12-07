@@ -15,6 +15,23 @@ Personal Linux desktop post-installation scripts.
 
 ## Quick start
 
+Install Git if it is not already available, using the command for your distribution:
+
+**Fedora:**
+
+```bash
+sudo dnf install git
+```
+
+**Ubuntu:**
+
+```bash
+sudo apt update
+sudo apt install git
+```
+
+Then clone the repository:
+
 ```bash
 git clone https://github.com/kayo-willian/penguin-setup.git
 cd penguin-setup
