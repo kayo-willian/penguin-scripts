@@ -20,12 +20,21 @@ git clone https://github.com/kayo-willian/penguin-setup.git
 cd penguin-setup
 ```
 
-| Sistema-alvo | Comando |
-| --- | --- |
-| Fedora 45 Workstation | `bash docs/fedora.sh` |
-| Ubuntu 26.04 LTS (amd64) | `bash docs/ubuntu.sh` |
+Escolha e execute apenas o comando da sua distribuição:
 
-Execute apenas o script da sua distribuição como usuário comum. Revise as transações de pacotes antes de confirmar; a instalação de codecs no Fedora pode substituir pacotes conflitantes.
+### Fedora 45 Workstation
+
+```bash
+bash docs/fedora.sh
+```
+
+### Ubuntu 26.04 LTS (amd64)
+
+```bash
+bash docs/ubuntu.sh
+```
+
+Execute como usuário comum com acesso ao `sudo`, sem usar `sudo` antes do comando. Digite `y` e pressione Enter para confirmar o início da instalação. Revise as transações de pacotes antes de confirmar; a instalação de codecs no Fedora pode substituir pacotes conflitantes.
 
 **Validação:** sintaxe Bash e ShellCheck aprovados nos dois scripts. Disponibilidade de RPMs Fedora e aplicativos Flathub verificada; pacotes APT Ubuntu não totalmente verificados. Instalações limpas ainda não testadas.
 
