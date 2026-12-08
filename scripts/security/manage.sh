@@ -16,9 +16,9 @@ check_sshd() {
     admin sshd -t || return
     settings=$(admin sshd -T) || return
     for directive in permitrootlogin permitemptypasswords x11forwarding; do
-        if ! grep -Fxq "$directive no" <<< "$settings"; then
+        if ! grep -Eixq "${directive}[[:blank:]]+no" <<< "$settings"; then
             log ERROR "Expected $directive no. Review earlier OpenSSH settings."
-            grep "^$directive " <<< "$settings" >&2 || true
+            grep -Ei "^${directive}[[:blank:]]+" <<< "$settings" >&2 || true
             failed=1
         fi
     done
