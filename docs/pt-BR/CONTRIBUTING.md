@@ -12,7 +12,7 @@ Instale Bash, ShellCheck e Bats pela distribuição ou pelos projetos de origem.
 bash tests/check.sh
 ```
 
-A verificação de compatibilidade roda em containers Debian, Ubuntu e Fedora. O workflow de serviços usa máquinas virtuais descartáveis e executa os daemons de rede dentro dos convidados. Execute testes privilegiados de instalação, rede e segurança em VMs descartáveis, longe de estações de trabalho e produção. O modo de simulação deve validar a entrada e apresentar as alterações sem pedir sudo nem modificar o estado. Sempre que possível, use diretórios temporários e simule os comandos privilegiados.
+A verificação de compatibilidade roda em containers Debian, Ubuntu e Fedora. O workflow Service VMs usa máquinas virtuais descartáveis e executa os daemons de rede dentro dos convidados. Acione o workflow Clean Post-install VMs para instalar os perfis desktop e servidor em convidados limpos separados. Execute testes privilegiados de instalação, rede e segurança em VMs descartáveis, longe de estações de trabalho e produção. O modo de simulação deve validar a entrada e apresentar as alterações sem pedir sudo nem modificar o estado. Sempre que possível, use diretórios temporários e simule os comandos privilegiados.
 
 ## Manutenção automatizada
 
@@ -27,4 +27,4 @@ Um bot ou agente de IA pode propor, explicar e testar mudanças. Um mantenedor h
 
 ## Critérios de publicação
 
-Revise o [roadmap](../../ROADMAP.md) e resolva as pendências de estabilidade. Confira o commit exato da versão com a suíte, a matriz de três distribuições e os testes de serviços em VMs. Use convidados limpos para validar os perfis de pós-instalação e fluxos privilegiados representativos, incluindo backup e recuperação da configuração. Documente particularidades por distribuição nos dois idiomas. Um mantenedor humano revisa as evidências e autoriza a tag estável e a publicação no GitHub.
+Revise o [roadmap](ROADMAP.md) e resolva as pendências de estabilidade. Confira o commit exato da versão com a suíte, a matriz de três distribuições e os testes de serviços em VMs. Use convidados limpos para validar os perfis de pós-instalação e fluxos privilegiados representativos, incluindo backup e recuperação da configuração. Documente particularidades por distribuição nos dois idiomas. Um mantenedor humano revisa as evidências e autoriza a tag estável e a publicação no GitHub.

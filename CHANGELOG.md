@@ -1,5 +1,7 @@
 # Changelog
 
+[Português (Brasil)](docs/pt-BR/CHANGELOG.md)
+
 ## v1.0.0-rc.1 — Stability candidate
 
 - Added administration commands for local accounts, permissions, packages, services, storage, per-file backups, user timers and cache cleanup.

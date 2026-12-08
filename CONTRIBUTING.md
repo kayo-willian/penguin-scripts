@@ -12,7 +12,7 @@ Install Bash, ShellCheck and Bats from the distribution or their upstream projec
 bash tests/check.sh
 ```
 
-Compatibility runs on Debian, Ubuntu and Fedora containers. The service workflow uses disposable virtual machines and runs network-facing daemons only inside the guests. Run privileged installation, network and security tests in disposable VMs, never on a workstation or production system. A dry run should validate input and display planned changes without asking for sudo or modifying state. Tests should use a temporary directory and mock privileged commands when possible.
+Compatibility runs on Debian, Ubuntu and Fedora containers. The Service VMs workflow uses disposable virtual machines and runs network-facing daemons only inside the guests. Dispatch Clean Post-install VMs to install the desktop and server profiles in separate fresh guests. Run privileged installation, network and security tests in disposable VMs, never on a workstation or production system. A dry run should validate input and display planned changes without asking for sudo or modifying state. Tests should use a temporary directory and mock privileged commands when possible.
 
 ## Automated maintenance
 

@@ -1,5 +1,7 @@
 # Penguin Scripts roadmap
 
+[Português (Brasil)](docs/pt-BR/ROADMAP.md)
+
 ## v0.1 — Foundation
 
 - [x] Project identity
@@ -93,8 +95,8 @@ The feature checklists cover implemented commands. Plans, validation and local f
 - [x] Dependabot
 - [x] ShellCheck
 - [x] Bats
-- [ ] Automated tests on Debian, Ubuntu and Fedora
-- [ ] Service tests in virtual machines
+- [x] Automated tests on Debian, Ubuntu and Fedora
+- [ ] Validate the service VM matrix
 - [x] Automatic issue creation on failures
 - [x] Evaluate Copilot and AI agents for maintenance
 - [x] Review policy for automated changes

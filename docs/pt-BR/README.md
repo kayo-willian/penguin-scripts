@@ -60,7 +60,7 @@ A sintaxe Bash, o ShellCheck 0.11.0 e as duas [suítes de testes](../../tests/) 
 - [scripts/post-install/](../../scripts/post-install/) reúne os catálogos e o instalador compartilhado.
 - [docs/](../../docs/) contém os atalhos legados e este guia.
 
-Consulte o [roadmap](../../ROADMAP.md), o [changelog](../../CHANGELOG.md) e a [licença MIT](../../LICENSE). Houve assistência de IA na implementação, documentação e validação.
+Consulte o [roadmap](ROADMAP.md), o [histórico de alterações](CHANGELOG.md) e a [licença MIT](../../LICENSE). Houve assistência de IA na implementação, documentação e validação.
 
 ## Administração, serviços e monitoramento
 
@@ -91,4 +91,4 @@ Os backups de configuração do sistema ficam em `/var/backups/penguin-scripts`,
 
 O [guia de contribuição](CONTRIBUTING.md) descreve as verificações de compatibilidade, os testes em VMs, as issues automáticas e os critérios de publicação.
 
-A candidata passou localmente pelo ShellCheck, pela verificação de sintaxe, pelas suítes de verificação e de pós-instalação e pelos 13 testes Bats. Alterações reais em firewalls, SSH, NetworkManager e serviços de produção ficaram fora dos testes locais. O [roadmap](../../ROADMAP.md) acompanha as validações de integração e estabilidade pendentes.
+A candidata passou localmente pelo ShellCheck, pela verificação de sintaxe, pelas suítes de verificação e de pós-instalação e pelos 13 testes Bats. Alterações reais em firewalls, SSH, NetworkManager e serviços de produção ficaram fora dos testes locais. O [roadmap](ROADMAP.md) acompanha as validações de integração e estabilidade pendentes.
