@@ -63,7 +63,9 @@ post_install() {
             --dry-run) dry_run=1; shift ;;
             --upgrade) upgrade=1; shift ;;
             --profile|--category|--repo)
-                (( $# >= 2 )) && [[ -n $2 && $2 != -* ]] || die 2 "Missing value for $1."
+                if (( $# < 2 )) || [[ -z $2 || $2 == -* ]]; then
+                    die 2 "Missing value for $1."
+                fi
                 case $1 in
                     --profile) profile=$2 ;;
                     --category) select_category "$2" ;;

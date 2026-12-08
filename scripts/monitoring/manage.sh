@@ -48,11 +48,11 @@ case $component in
         health=(curl --fail --silent --show-error --max-time 5 http://127.0.0.1:3000/api/health) ;;
     zabbix-agent)
         package=zabbix-agent unit=zabbix-agent
-        if [[ $DISTRO_ID == fedora ]]; then unit=zabbix-agentd; fi
         health=(zabbix_agentd -t agent.ping) ;;
     zabbix-server)
         package=zabbix-server-pgsql unit=zabbix-server
-        health=(systemctl --no-pager is-active zabbix-server.service) ;;
+        if [[ $DISTRO_ID == fedora ]]; then unit=zabbix-server-pgsql; fi
+        health=(systemctl --no-pager is-active "$unit.service") ;;
     *) die 2 "Unknown monitoring component: $component" ;;
 esac
 
