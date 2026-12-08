@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-[[ ${PENGUIN_DISPOSABLE_VM:-} == 1 && $# == 1 ]] || {
+[[ ${PENGUIN_DISPOSABLE_VM:-} == 1 && $# == 2 ]] || {
     printf 'Run this only in a disposable service test VM.\n' >&2
     exit 2
 }
@@ -15,18 +15,30 @@ if (( EUID == 0 )); then
     printf 'Expected the unprivileged test user.\n' >&2
     exit 2
 fi
-distro=$1
+distro=$1 profile=$2
+case $distro in
+    debian|ubuntu|fedora) ;;
+    *) exit 2 ;;
+esac
+case $profile in
+    server|desktop)
+        # Package-manager confirmations are allowed only in a throwaway VM.
+        ./penguin.sh --run "$distro" --profile "$profile" < <(yes y)
+        ./penguin.sh --run "$distro" --category essential --dry-run
+        exit 0 ;;
+    smoke) ;;
+    *) exit 2 ;;
+esac
+
 ./penguin.sh --run "$distro" --profile server --dry-run
 ./penguin.sh --run "$distro" --profile desktop --dry-run
 ./penguin.sh --run services check openssh
 ./penguin.sh --run services status openssh
 
-case $distro in
-    debian|ubuntu|fedora) ;;
-    *) exit 2 ;;
-esac
-# Confirm the toolkit and native transaction in this disposable guest.
 ./penguin.sh --run services install nginx < <(yes y)
+if ! command -v curl >/dev/null; then
+    ./penguin.sh --run admin package-install curl < <(yes y)
+fi
 ./penguin.sh --run services check nginx
 printf 'y\n' | ./penguin.sh --run services start nginx
 ./penguin.sh --run services status nginx

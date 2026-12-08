@@ -22,6 +22,11 @@ case ${1:-} in
 esac
 
 distro=$1
+profile=${2:-smoke}
+case $profile in
+    smoke|server|desktop) ;;
+    *) printf 'Choose smoke, server or desktop.\n' >&2; exit 2 ;;
+esac
 workspace=$(mktemp -d)
 qemu_pid=''
 cleanup() {
@@ -75,4 +80,4 @@ done
 ssh "${ssh_args[@]}" -p "$port" "$guest" 'timeout 300 cloud-init status --wait'
 tar -C "$root" -cf - penguin.sh scripts core tests/service-guest.sh |
     ssh "${ssh_args[@]}" -p "$port" "$guest" 'mkdir penguin && tar -C penguin -xf -'
-ssh "${ssh_args[@]}" -p "$port" "$guest" "cd penguin && PENGUIN_DISPOSABLE_VM=1 bash tests/service-guest.sh $distro"
+ssh "${ssh_args[@]}" -p "$port" "$guest" "cd penguin && PENGUIN_DISPOSABLE_VM=1 bash tests/service-guest.sh $distro $profile"

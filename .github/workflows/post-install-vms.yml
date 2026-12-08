@@ -1,0 +1,30 @@
+name: Clean Post-install VMs
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  post-install:
+    name: Post-installation (${{ matrix.distro }}, ${{ matrix.profile }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        distro: [debian, ubuntu, fedora]
+        profile: [server, desktop]
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Install tools on the disposable runner
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends qemu-system-x86 qemu-utils cloud-image-utils
+      - name: Apply the profile in a clean guest
+        run: bash tests/boot-service-vm.sh "$VM_DISTRO" "$VM_PROFILE"
+        env:
+          VM_DISTRO: ${{ matrix.distro }}
+          VM_PROFILE: ${{ matrix.profile }}
