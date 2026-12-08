@@ -38,14 +38,14 @@ package_backend
 case $component in
     prometheus)
         package=prometheus unit=prometheus
-        health=(curl --fail --silent --show-error --max-time 5 http://127.0.0.1:9090/-/ready) ;;
+        health=(curl --noproxy '*' --fail --silent --show-error --max-time 5 http://127.0.0.1:9090/-/ready) ;;
     node-exporter)
         package=prometheus-node-exporter unit=prometheus-node-exporter
         if [[ $DISTRO_ID == fedora ]]; then package=node-exporter unit=node_exporter; fi
-        health=(curl --fail --silent --show-error --max-time 5 --output /dev/null http://127.0.0.1:9100/metrics) ;;
+        health=(curl --noproxy '*' --fail --silent --show-error --max-time 5 --output /dev/null http://127.0.0.1:9100/metrics) ;;
     grafana)
         package=grafana unit=grafana-server
-        health=(curl --fail --silent --show-error --max-time 5 http://127.0.0.1:3000/api/health) ;;
+        health=(curl --noproxy '*' --fail --silent --show-error --max-time 5 http://127.0.0.1:3000/api/health) ;;
     zabbix-agent)
         package=zabbix-agent unit=zabbix-agent
         health=(zabbix_agentd -t agent.ping) ;;

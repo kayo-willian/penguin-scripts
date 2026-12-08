@@ -22,16 +22,15 @@ distro=$1
 ./penguin.sh --run services status openssh
 
 case $distro in
-    debian|ubuntu)
-        sudo apt-get update
-        sudo apt-get install -y --no-install-recommends nginx curl ;;
-    fedora) sudo dnf -y install nginx curl ;;
+    debian|ubuntu|fedora) ;;
     *) exit 2 ;;
 esac
+# Confirm the toolkit and native transaction in this disposable guest.
+./penguin.sh --run services install nginx < <(yes y)
 ./penguin.sh --run services check nginx
 printf 'y\n' | ./penguin.sh --run services start nginx
 ./penguin.sh --run services status nginx
-curl --fail --silent --show-error --max-time 10 http://127.0.0.1/ >/dev/null
+curl --noproxy '*' --fail --silent --show-error --max-time 10 http://127.0.0.1/ >/dev/null
 printf 'y\n' | ./penguin.sh --run services stop nginx
 if systemctl is-active --quiet nginx.service; then
     printf 'Nginx still running after stop.\n' >&2
