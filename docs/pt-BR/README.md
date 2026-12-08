@@ -2,55 +2,62 @@
 
 [English](../../README.md)
 
-Penguin Scripts é um toolkit em Bash para automação e administração de sistemas GNU/Linux. A v0.1 estabelece a interface de linha de comando modular e as bibliotecas compartilhadas, além de manter os instaladores de pós-instalação de desktop existentes.
+Penguin Scripts é um toolkit em Bash para automação e administração de sistemas GNU/Linux. A v0.2 tem foco na pós-instalação por perfis e categorias de pacotes.
 
-| Distribuição | Estado na v0.1 |
+| Distribuição-alvo | Arquitetura conferida nos índices de pacotes |
 | --- | --- |
-| Ubuntu 26.04 LTS (amd64) | Instalador de desktop existente disponível para esse alvo |
-| Fedora 45 Workstation | Instalador de desktop existente disponível para esse alvo |
-| Debian | Detecção da distribuição e integração com APT disponíveis. Pós-instalação planejada. |
-
-Administração, serviços, rede, segurança, monitoramento e diagnóstico estão no [roadmap](../../ROADMAP.md).
+| Debian 13 (Trixie) | amd64 |
+| Ubuntu 26.04 LTS (Resolute) | amd64 |
+| Fedora 45 | x86_64 em edições com DNF |
 
 ## Início rápido
 
-Instale Git e Bash pelo gerenciador de pacotes da distribuição, se necessário. Clone e execute como usuário comum.
+Instale Git e Bash pelo gerenciador da distribuição, se necessário. Clone e execute como usuário comum. A instalação de pacotes do sistema exige sudo, APT ou DNF e acesso aos repositórios selecionados. Algumas categorias no Ubuntu podem exigir Universe ou Multiverse habilitados.
 
 ```bash
 git clone https://github.com/kayo-willian/penguin-scripts.git
 cd penguin-scripts
 ./penguin.sh
-./penguin.sh --help
-./penguin.sh --version
-./penguin.sh --list
 ./penguin.sh --system
+./penguin.sh --list
+./penguin.sh --run auto --help
+./penguin.sh --run auto --profile desktop --dry-run
+./penguin.sh --run debian --profile server
+./penguin.sh --run ubuntu --category development --category containers --dry-run
+./penguin.sh --run fedora --category multimedia --repo rpmfusion --dry-run
 ```
 
-Escolha o instalador correspondente ao seu desktop. Os módulos também funcionam de forma independente do menu.
+`auto` escolhe o módulo pela distribuição detectada. Os módulos nomeados também conferem a versão e arquitetura em execução. Para executar diretamente, use, por exemplo, `bash scripts/post-install/debian.sh` com as mesmas opções. Os comandos anteriores, `bash docs/ubuntu.sh` e `bash docs/fedora.sh`, abrem a seleção de perfil e aceitam as mesmas opções.
 
-```bash
-./penguin.sh --run ubuntu
-./penguin.sh --run fedora
-bash scripts/post-install/ubuntu.sh
-bash scripts/post-install/fedora.sh
-```
+## Perfis e categorias
 
-Os comandos existentes `bash docs/ubuntu.sh` e `bash docs/fedora.sh` continuam funcionando.
+| Perfil | Categorias |
+| --- | --- |
+| `desktop` | Ferramentas essenciais (`essential`), administração (`administration`), redes e diagnóstico (`networking`), desenvolvimento (`development`), segurança (`security`), aplicativos de desktop (`desktop`) e multimídia (`multimedia`). |
+| `server` | `essential`, `administration` e `networking`. Omite recomendações do APT e dependências fracas do DNF. |
+| `custom` | Qualquer uma das categorias anteriores, além de virtualização (`virtualization`), containers (`containers`) e Flatpak (`flatpak`). |
+
+Repita `--category NOME` para escolher mais de uma categoria. Categorias informadas na CLI selecionam o perfil `custom` por padrão. Sem perfil ou categorias, o instalador pede a seleção do perfil. Deixe a seleção em branco ou encerre a entrada para cancelar. `--dry-run` mostra o plano sem executar sudo, atualizar índices, configurar repositórios ou instalar pacotes.
+
+## Repositórios opcionais
+
+- Repita `--repo docker`, `--repo tailscale`, `--repo vscode` ou `--repo mullvad` para habilitar o repositório do fornecedor e instalar seus pacotes. Integrações gráficas ficam indisponíveis no perfil servidor.
+- No Fedora, `--repo rpmfusion` adiciona codecs para `multimedia` e pacotes do VirtualBox para `virtualization`, conforme a seleção. O plano padrão do Fedora usa FFmpeg Free. A integração com RPM Fusion não força a substituição do FFmpeg.
+- A categoria `flatpak` instala o Flatpak e habilita o Flathub com assinatura para o usuário atual. Antes de adicionar o remoto quando já existe uma configuração do Flatpak, o instalador copia o arquivo para `${XDG_STATE_HOME:-$HOME/.local/state}/penguin-scripts/backups`.
+
+As integrações APT usam uma chave exclusiva por fonte. O DNF verifica as assinaturas dos pacotes e usa as chaves do RPM Fusion distribuídas pelo pacote `distribution-gpg-keys` do Fedora. Arquivos de fontes APT e DNF existentes são preservados. Se um pacote não tiver candidato, revise as fontes existentes e as que foram desabilitadas manualmente. As integrações APT externas exigem que `curl` já esteja instalado.
 
 ## Alterações no sistema e validação
 
-Os instaladores exigem acesso ao sudo e pedem confirmação com `y` ou `Y` antes de usá-lo. Eles atualizam o sistema, habilitam repositórios de terceiros e instalam pacotes e aplicativos de desktop. Revise cada transação do gerenciador de pacotes. A instalação de codecs no Fedora pode remover pacotes conflitantes, e alguns pacotes podem iniciar serviços. Leia o módulo e faça um backup do sistema antes de prosseguir. A biblioteca de backup de arquivos está disponível para quem desenvolve módulos. Os instaladores não fazem backup do sistema nem desfazem transações concluídas em caso de falha.
+O instalador apresenta um plano e pede `y` ou `Y` antes de usar sudo. Revise a transação no gerenciador de pacotes. A opção `--upgrade` inclui uma atualização do sistema e exige uma segunda confirmação, assim como habilitar o RPM Fusion. Alguns pacotes podem iniciar serviços ou exigir cadastro de chaves no Secure Boot. O Penguin Scripts não inicia serviços explicitamente, cria backup do sistema ou desfaz uma transação parcial.
 
-Os logs vão para a saída de erro padrão. O código de saída 2 indica argumentos inválidos, 3 indica requisito do sistema não atendido e 4 indica dependências ausentes. Recusar a confirmação ou encerrar a entrada no prompt cancela a instalação com código 0. Um comando do instalador que falhe pode retornar seu próprio código.
-
-A sintaxe Bash e os [testes de verificação](../../tests/smoke.sh) foram conferidos no ambiente de desenvolvimento. Os testes cobrem CLI, menu, detecção da distribuição local e por arquivos de teste, dependências ausentes, comandos de pacotes simulados, confirmação e backup em arquivos temporários. ShellCheck estava indisponível. A disponibilidade de pacotes e as instalações limpas nos sistemas-alvo não foram verificadas para a v0.1. Nenhuma instalação privilegiada foi executada durante a validação.
+A sintaxe Bash, o ShellCheck 0.11.0 e as duas [suítes de testes](../../tests/) passaram. Os testes usam arquivos de distribuição de teste e simulam sudo, APT, DNF e Flatpak. Os índices do [Debian](https://deb.debian.org/debian/dists/trixie/), [Ubuntu](https://archive.ubuntu.com/ubuntu/dists/resolute/) e [Fedora](https://dl.fedoraproject.org/pub/fedora/linux/releases/45/Everything/x86_64/os/) listam os pacotes dos catálogos. A resolução de dependências do APT passou sem sudo para os perfis desktop e servidor e para uma seleção customizada de virtualização, containers e Flatpak no Debian e no Ubuntu, usando índices locais descartáveis e um estado de pacotes vazio. Nenhum plano servidor simulado selecionou uma pilha gráfica. Os índices dos fornecedores listam os pacotes opcionais APT e RPM, e o Flathub disponibiliza metadados dos cinco aplicativos configurados. Nenhuma instalação privilegiada foi executada. Instalações limpas, transações de terceiros, hardware e compatibilidade de ponta a ponta seguem sem validação.
 
 ## Estrutura do projeto
 
 - [penguin.sh](../../penguin.sh) fornece o menu e a CLI.
-- [core/](../../core/) reúne funções compartilhadas, logs, detecção, validação, operações de pacotes e backup de arquivos.
-- [scripts/post-install/](../../scripts/post-install/) reúne os instaladores Ubuntu e Fedora.
-- [tests/](../../tests/) contém os testes sem privilégios. Execute `bash tests/smoke.sh`.
-- [docs/](../../docs/) contém atalhos de compatibilidade e este guia.
+- [core/](../../core/) reúne detecção, validação, operações de pacotes, logs e backup de arquivos.
+- [scripts/post-install/](../../scripts/post-install/) reúne os catálogos e o instalador compartilhado.
+- [docs/](../../docs/) contém os atalhos legados e este guia.
 
-Consulte o [changelog](../../CHANGELOG.md) para os detalhes da versão e a [licença MIT](../../LICENSE) para os termos. Houve assistência de IA na implementação, documentação e validação da v0.1.
+Consulte o [roadmap](../../ROADMAP.md), o [changelog](../../CHANGELOG.md) e a [licença MIT](../../LICENSE). Houve assistência de IA na implementação, documentação e validação.

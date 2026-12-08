@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.2.0 — Post-installation
+
+- Added the Debian 13 module and evolved the Ubuntu 26.04 LTS and Fedora 45 installers with desktop, server and custom profiles.
+- Added category selection, automatic module selection, installation previews and explicit upgrade and third-party options.
+- Scoped APT signing keys to each repository, preserved existing source files and added a backup before changing an existing user Flatpak configuration.
+- Fixed Fedora RPM Fusion release resolution to use the detected distribution version.
+- Added regression tests and documented the distinction between package index checks and end-to-end installation validation.
+
 ## v0.1.0 — Foundation
 
 - Adopted the Penguin Scripts name and documented the project in English and Brazilian Portuguese.

@@ -15,14 +15,16 @@
 
 ## v0.2 — Post-installation
 
-- [ ] Debian
-- [ ] Ubuntu
-- [ ] Fedora
-- [ ] Package categories
-- [ ] Desktop and server profiles
-- [ ] Additional repositories
-- [ ] Package selection
-- [ ] Compatibility validation
+- [x] Debian
+- [x] Ubuntu
+- [x] Fedora
+- [x] Package categories
+- [x] Desktop and server profiles
+- [x] Additional repositories
+- [x] Package selection
+- [ ] End-to-end compatibility validation on clean Debian, Ubuntu and Fedora systems
+
+Catalog packages and optional integrations were checked against upstream indexes. Installer flows were tested with simulated commands.
 
 ## v0.3 — System Administration
 
