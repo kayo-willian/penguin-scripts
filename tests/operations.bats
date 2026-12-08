@@ -117,3 +117,48 @@ MOCK
     [[ $output == *"signed Grafana APT source"* ]]
     [ ! -e "$TRACE" ]
 }
+
+@test "all named service and monitoring plans resolve on supported distributions" {
+    for distro in debian ubuntu fedora; do
+        printf 'ID=%s\n' "$distro" >"$PENGUIN_TEST_RELEASE"
+        for service in openssh nginx apache samba nfs bind kea mariadb postgresql docker podman; do
+            run "$cli" --run services plan "$service"
+            [ "$status" -eq 0 ]
+            [[ $output == *"Packages: "* && $output == *"Unit: "* ]]
+        done
+        for service in prometheus node-exporter grafana zabbix-agent zabbix-server; do
+            run "$cli" --run monitoring plan "$service"
+            [ "$status" -eq 0 ]
+            [[ $output == *"Package: "* && $output == *".service"* ]]
+        done
+    done
+    run "$cli" --run monitoring plan zabbix-server
+    [[ $output == *"Unit: zabbix-server-pgsql.service"* ]]
+    [ ! -e "$TRACE" ]
+}
+
+@test "chmod affects only the selected owned file and reports its mode" {
+    file="$BATS_TEST_TMPDIR/permission example"
+    touch "$file"
+    printf 'y\n' | "$cli" --run admin chmod 640 "$file"
+    run "$cli" --run admin permissions "$file"
+    [ "$status" -eq 0 ]
+    [[ $output == *" 640 "* ]]
+    ln -s "$file" "$BATS_TEST_TMPDIR/link"
+    run "$cli" --run admin --dry-run chmod 600 "$BATS_TEST_TMPDIR/link"
+    [ "$status" -eq 2 ]
+    [ ! -e "$TRACE" ]
+}
+
+@test "networking rejects an impossible IPv4 address" {
+    run "$cli" --run network --dry-run static-ip 00000000-0000-0000-0000-000000000001 192.0.2.999/24
+    [ "$status" -eq 2 ]
+    [ ! -e "$TRACE" ]
+}
+
+@test "system report reads capacity and disk data without issuing privileged commands" {
+    run "$cli" --run diagnostics report
+    [ "$status" -eq 0 ]
+    [[ $output == *"## CPU and memory"* && $output == *"## Storage"* ]]
+    [ ! -e "$TRACE" ]
+}

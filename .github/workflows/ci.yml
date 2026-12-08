@@ -25,10 +25,10 @@ jobs:
         run: |
           source /etc/os-release
           if [[ $ID == fedora ]]; then
-            dnf -y install git bats ShellCheck findutils util-linux shadow-utils
+            dnf -y install git bats ShellCheck findutils util-linux procps-ng shadow-utils
           else
             apt-get update
-            apt-get install -y --no-install-recommends git ca-certificates bats shellcheck util-linux
+            apt-get install -y --no-install-recommends git ca-certificates bats shellcheck util-linux procps
           fi
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
