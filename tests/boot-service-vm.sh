@@ -57,7 +57,15 @@ users:
 ssh_pwauth: false
 CLOUD
 printf 'instance-id: penguin-ci\nlocal-hostname: penguin-ci\n' >meta-data
-cloud-localds seed.img user-data meta-data
+cat >network-config <<'NETWORK'
+version: 2
+ethernets:
+  test-nic:
+    match:
+      macaddress: '52:54:00:12:34:56'
+    dhcp4: true
+NETWORK
+cloud-localds --network-config=network-config seed.img user-data meta-data
 acceleration=tcg cpu=max
 if [[ -r /dev/kvm && -w /dev/kvm ]]; then
     acceleration=kvm cpu=host
@@ -66,7 +74,7 @@ port=22282
 qemu-system-x86_64 -accel "$acceleration" -cpu "$cpu" -m 3072 -smp 2 -display none \
     -serial file:console.log -drive file=guest.qcow2,if=virtio,format=qcow2 \
     -drive file=seed.img,if=virtio,format=raw \
-    -nic "user,hostfwd=tcp:127.0.0.1:$port-:22" &
+    -nic "user,model=virtio-net-pci,mac=52:54:00:12:34:56,hostfwd=tcp:127.0.0.1:$port-:22" &
 qemu_pid=$!
 ssh_args=(-i key -o BatchMode=yes -o StrictHostKeyChecking=accept-new
     -o "UserKnownHostsFile=$workspace/known_hosts" -o ConnectTimeout=4)
