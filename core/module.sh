@@ -35,6 +35,8 @@ plan() {
 }
 
 admin() {
+    # SSH login sessions may omit the standard administrative directories.
+    local PATH=$PATH:/usr/sbin:/sbin
     require_commands "$1"
     if (( EUID == 0 )); then
         "$@"
