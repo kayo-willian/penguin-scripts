@@ -28,73 +28,76 @@ Catalog packages and optional integrations were checked against upstream indexes
 
 ## v0.3 — System Administration
 
-- [ ] Users and groups
-- [ ] Permissions
-- [ ] Packages
-- [ ] systemd services
-- [ ] Storage
-- [ ] Backup and restore
-- [ ] Task scheduling
-- [ ] System cleanup
+The feature checklists cover implemented commands. Plans, validation and local file operations can be tested without running privileged changes. See the stability gate for live integration validation.
+
+- [x] Users and groups
+- [x] Permissions
+- [x] Packages
+- [x] systemd services
+- [x] Storage
+- [x] Backup and restore
+- [x] Task scheduling
+- [x] System cleanup
 
 ## v0.4 — Services
 
-- [ ] OpenSSH
-- [ ] Nginx
-- [ ] Apache HTTP Server
-- [ ] Samba
-- [ ] NFS
-- [ ] BIND9
-- [ ] Kea DHCP
-- [ ] MariaDB
-- [ ] PostgreSQL
-- [ ] Docker
-- [ ] Podman
+- [x] OpenSSH
+- [x] Nginx
+- [x] Apache HTTP Server
+- [x] Samba
+- [x] NFS
+- [x] BIND9
+- [x] Kea DHCP
+- [x] MariaDB
+- [x] PostgreSQL
+- [x] Docker
+- [x] Podman
 
 ## v0.5 — Networking
 
-- [ ] Network interfaces
-- [ ] Static IP
-- [ ] DNS
-- [ ] Routes
-- [ ] VLANs
-- [ ] Connectivity diagnostics
-- [ ] WireGuard
-- [ ] Tailscale
+- [x] Network interfaces
+- [x] Static IP
+- [x] DNS
+- [x] Routes
+- [x] VLANs
+- [x] Connectivity diagnostics
+- [x] WireGuard
+- [x] Tailscale
 
 ## v0.6 — Security
 
-- [ ] nftables
-- [ ] firewalld
-- [ ] UFW
-- [ ] SSH hardening
-- [ ] Fail2ban
-- [ ] Permission auditing
-- [ ] Security updates
-- [ ] Port and service auditing
+- [x] nftables
+- [x] firewalld
+- [x] UFW
+- [x] SSH hardening
+- [x] Fail2ban
+- [x] Permission auditing
+- [x] Security updates
+- [x] Port and service auditing
 
 ## v0.7 — Monitoring and Diagnostics
 
-- [ ] System and hardware information
-- [ ] CPU and memory
-- [ ] Disks
-- [ ] Log analysis
-- [ ] Prometheus
-- [ ] Node Exporter
-- [ ] Grafana
-- [ ] Zabbix
-- [ ] Diagnostic reports
+- [x] System and hardware information
+- [x] CPU and memory
+- [x] Disks
+- [x] Log analysis
+- [x] Prometheus
+- [x] Node Exporter
+- [x] Grafana
+- [x] Zabbix
+- [x] Diagnostic reports
 
 ## v1.0 — Maintenance and Stabilization
 
-- [ ] GitHub Actions
-- [ ] Dependabot
-- [ ] ShellCheck
-- [ ] Bats
+- [x] GitHub Actions
+- [x] Dependabot
+- [x] ShellCheck
+- [x] Bats
 - [ ] Automated tests on Debian, Ubuntu and Fedora
 - [ ] Service tests in virtual machines
-- [ ] Automatic issue creation on failures
-- [ ] Evaluate Copilot and AI agents for maintenance
-- [ ] Review policy for automated changes
-- [ ] Contribution and maintenance documentation
+- [x] Automatic issue creation on failures
+- [x] Evaluate Copilot and AI agents for maintenance
+- [x] Review policy for automated changes
+- [x] Contribution and maintenance documentation
+- [ ] Verify representative privileged workflows, including configuration backup and recovery, on supported clean guests
 - [ ] Publish the first stable release

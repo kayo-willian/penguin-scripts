@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.0.0-rc.1 — Stability candidate
+
+- Added administration commands for local accounts, permissions, packages, services, storage, per-file backups, user timers and cache cleanup.
+- Added distribution-aware service management, NetworkManager profile changes, WireGuard and Tailscale operations.
+- Added firewall controls, staged OpenSSH and Fail2ban settings, security updates and local audits.
+- Added monitoring tools and read-only system and diagnostic reports.
+- Added Bats, GitHub Actions compatibility and disposable VM workflows, Dependabot and issue reporting.
+- Added English and Brazilian Portuguese contributing and automated maintenance policies.
+
 ## v0.2.0 — Post-installation
 
 - Added the Debian 13 module and evolved the Ubuntu 26.04 LTS and Fedora 45 installers with desktop, server and custom profiles.
