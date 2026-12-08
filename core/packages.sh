@@ -18,14 +18,14 @@ update_package_index() {
 
 upgrade_packages() {
     case $PACKAGE_MANAGER in
-        apt-get) sudo apt-get upgrade --no-remove ;;
-        dnf) sudo dnf upgrade --refresh ;;
+        apt-get) sudo apt-get upgrade --no-remove -o APT::Get::Assume-Yes=false ;;
+        dnf) sudo dnf upgrade --refresh --setopt=assumeyes=False ;;
     esac
 }
 
 install_packages() {
     case $PACKAGE_MANAGER in
-        apt-get) sudo apt-get install --no-remove "$@" ;;
-        dnf) sudo dnf install "$@" ;;
+        apt-get) sudo apt-get install --no-remove -o APT::Get::Assume-Yes=false "$@" ;;
+        dnf) sudo dnf install --setopt=assumeyes=False "$@" ;;
     esac
 }

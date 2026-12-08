@@ -11,12 +11,3 @@ source "$PENGUIN_CORE/distro.sh"
 source "$PENGUIN_CORE/packages.sh"
 # shellcheck source-path=SCRIPTDIR
 source "$PENGUIN_CORE/backup.sh"
-
-begin_install() {
-    select_package_manager
-    if ! confirm "Apply Penguin Scripts ($1) to this computer?"; then
-        log INFO 'Installation canceled.'
-        exit 0
-    fi
-    sudo -v
-}

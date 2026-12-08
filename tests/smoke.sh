@@ -21,7 +21,7 @@ expect_status() {
 
 cli=$root/penguin.sh
 "$cli" --help | grep 'Usage:'
-"$cli" --version | grep -Fx 'Penguin Scripts v0.1.0'
+"$cli" --version | grep -Fx 'Penguin Scripts v0.2.0'
 "$cli" --list >modules
 grep -F 'Ubuntu 26.04' modules
 grep -F 'Fedora 45' modules
@@ -41,8 +41,10 @@ for module in ubuntu fedora; do
     expect_status 2 bash "$root/scripts/post-install/$module.sh" extra
 done
 
+# shellcheck disable=SC2016
 expect_status 4 bash -c 'source "$1"; require_commands penguin_nonexistent_dependency' bash "$PENGUIN_CORE/common.sh"
 grep -F 'penguin_nonexistent_dependency' stderr
+# shellcheck disable=SC2016
 expect_status 3 bash -c 'source "$1"; DISTRO_ID=unknown; select_package_manager' bash "$PENGUIN_CORE/common.sh"
 
 for distro in debian ubuntu fedora; do
@@ -60,17 +62,21 @@ require_commands() { :; }
 DISTRO_ID=ubuntu
 select_package_manager
 [[ $(update_package_index) == 'apt-get update' ]]
-[[ $(upgrade_packages) == 'apt-get upgrade --no-remove' ]]
-[[ $(install_packages sample) == 'apt-get install --no-remove sample' ]]
+[[ $(upgrade_packages) == 'apt-get upgrade --no-remove -o APT::Get::Assume-Yes=false' ]]
+[[ $(install_packages sample) == 'apt-get install --no-remove -o APT::Get::Assume-Yes=false sample' ]]
 DISTRO_ID=fedora
 select_package_manager
 [[ $(update_package_index) == 'dnf makecache --refresh' ]]
-[[ $(upgrade_packages) == 'dnf upgrade --refresh' ]]
-[[ $(install_packages sample) == 'dnf install sample' ]]
+[[ $(upgrade_packages) == 'dnf upgrade --refresh --setopt=assumeyes=False' ]]
+[[ $(install_packages sample) == 'dnf install --setopt=assumeyes=False sample' ]]
 
-[[ $(printf 'n\n' | (begin_install test; printf continued)) == '' ]]
-[[ $(begin_install test </dev/null) == '' ]]
-[[ $(printf 'Y\n' | (begin_install test; printf continued)) == $'-v\ncontinued' ]]
+if printf 'n\n' | confirm 'Test confirmation?'; then
+    die 1 'Declining confirmation was accepted.'
+fi
+if confirm 'Test confirmation?' </dev/null; then
+    die 1 'Closing input was accepted as confirmation.'
+fi
+printf 'Y\n' | confirm 'Test confirmation?'
 
 mkdir 'backup destination'
 printf 'original\n' >'file with spaces'
