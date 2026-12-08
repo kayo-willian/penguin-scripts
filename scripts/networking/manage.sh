@@ -6,8 +6,16 @@ dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 source "$dir/../../core/module.sh"
 trap 'report_error "$?" "$LINENO"' ERR
 
+ipv4_literal() {
+    local octet
+    local -a octets
+    [[ $1 =~ ^(0|[1-9][0-9]{0,2})(\.(0|[1-9][0-9]{0,2})){3}$ ]] || return 1
+    IFS=. read -r -a octets <<< "$1"
+    for octet in "${octets[@]}"; do (( octet <= 255 )) || return 1; done
+}
+
 ip_literal() {
-    [[ $1 =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ || ( $1 == *:* && $1 =~ ^[0-9A-Fa-f:.]+$ ) ]]
+    ipv4_literal "$1" || [[ $1 == *:* && $1 =~ ^[0-9A-Fa-f:.]+$ ]]
 }
 
 profile_change() {
@@ -58,10 +66,11 @@ HELP
     static-ip|route-add)
         (( $# == 2 || $# == 3 )) || die 2 'Specify a profile UUID and IPv4 CIDR, plus a gateway for a route.'
         address=${2%/*} prefix=${2##*/}
-        [[ $address != *:* ]] && ip_literal "$address" && [[ $prefix =~ ^([0-9]|[12][0-9]|3[0-2])$ ]] ||
+        if ! ipv4_literal "$address" || [[ ! $prefix =~ ^([0-9]|[12][0-9]|3[0-2])$ ]]; then
             die 2 'Expected an IPv4 CIDR.'
+        fi
         if (( $# == 3 )); then
-            [[ $3 != *:* ]] && ip_literal "$3" || die 2 'Expected an IPv4 gateway.'
+            ipv4_literal "$3" || die 2 'Expected an IPv4 gateway.'
         fi
         if [[ $action == route-add ]]; then
             arity 3 "$@"
@@ -86,7 +95,9 @@ HELP
         arity 3 "$@"
         [[ $1 =~ ^[[:alnum:]][[:alnum:]_.-]{0,14}$ && $2 =~ ^[[:alnum:]][[:alnum:]_.-]{0,14}$ && $1 != "$2" ]] ||
             die 2 'Expected two distinct interface names (up to 15 characters).'
-        [[ $3 =~ ^[1-9][0-9]{0,3}$ ]] && (( $3 <= 4094 )) || die 2 'VLAN ID must be 1–4094.'
+        if [[ ! $3 =~ ^[1-9][0-9]{0,3}$ ]] || (( $3 > 4094 )); then
+            die 2 'VLAN ID must be 1–4094.'
+        fi
         command=(nmcli connection add type vlan con-name "penguin-$2" ifname "$2" dev "$1" id "$3" connection.autoconnect no)
         plan 'Create a VLAN profile with autoconnect disabled?' "${command[@]}"
         existing=$(read_command nmcli --terse --fields NAME connection show)

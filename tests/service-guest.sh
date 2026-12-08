@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+[[ ${PENGUIN_DISPOSABLE_VM:-} == 1 && $# == 1 ]] || {
+    printf 'Run this only in a disposable service test VM.\n' >&2
+    exit 2
+}
+root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+cd "$root"
+if ! systemd-detect-virt --vm --quiet; then
+    printf 'Expected a virtual machine.\n' >&2
+    exit 2
+fi
+if (( EUID == 0 )); then
+    printf 'Expected the unprivileged test user.\n' >&2
+    exit 2
+fi
+distro=$1
+./penguin.sh --run "$distro" --profile server --dry-run
+./penguin.sh --run "$distro" --profile desktop --dry-run
+./penguin.sh --run services check openssh
+./penguin.sh --run services status openssh
+
+case $distro in
+    debian|ubuntu)
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends nginx curl ;;
+    fedora) sudo dnf -y install nginx curl ;;
+    *) exit 2 ;;
+esac
+./penguin.sh --run services check nginx
+printf 'y\n' | ./penguin.sh --run services start nginx
+./penguin.sh --run services status nginx
+curl --fail --silent --show-error --max-time 10 http://127.0.0.1/ >/dev/null
+printf 'y\n' | ./penguin.sh --run services stop nginx
+if systemctl is-active --quiet nginx.service; then
+    printf 'Nginx still running after stop.\n' >&2
+    exit 1
+fi

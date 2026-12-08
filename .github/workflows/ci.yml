@@ -1,0 +1,55 @@
+name: Compatibility
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Shell and behavior tests (${{ matrix.image }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ['debian:13', 'ubuntu:26.04', 'fedora:45']
+    container:
+      image: ${{ matrix.image }}
+    steps:
+      - name: Install test dependencies in the container
+        shell: bash
+        run: |
+          source /etc/os-release
+          if [[ $ID == fedora ]]; then
+            dnf -y install git bats ShellCheck findutils util-linux shadow-utils
+          else
+            apt-get update
+            apt-get install -y --no-install-recommends git ca-certificates bats shellcheck util-linux
+          fi
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Test
+        shell: bash
+        run: bash tests/check.sh
+  report:
+    needs: [test]
+    if: ${{ always() && needs.test.result == 'failure' && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    concurrency: penguin-failure-report
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Open or update a compatibility issue
+        run: bash .github/scripts/report-failure.sh compatibility
+        env:
+          GH_TOKEN: ${{ github.token }}

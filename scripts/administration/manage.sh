@@ -68,8 +68,9 @@ case $action in
     group-member)
         arity 2 "$@"; validate_account "$1"; validate_account "$2"
         require_commands getent
-        getent passwd "$1" >/dev/null && getent group "$2" >/dev/null ||
+        if ! getent passwd "$1" >/dev/null || ! getent group "$2" >/dev/null; then
             die 2 'The user and group must both exist.'
+        fi
         mutate 'Add the user to a supplementary group?' usermod --append --groups "$2" -- "$1" ;;
     permissions) arity 1 "$@"; read_command stat --printf='%A %a %U:%G %n\n' -- "$1" ;;
     chmod)

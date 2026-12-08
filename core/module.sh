@@ -21,12 +21,13 @@ show_command() {
 plan() {
     local message=$1
     shift
-    printf '%s\n' "$message"
-    if (( $# )); then show_command "$@"; fi
     if (( dry_run )); then
+        printf '%s\n' "$message"
+        if (( $# )); then show_command "$@"; fi
         printf 'Dry run: no changes made.\n'
         exit 0
     fi
+    if (( $# )); then show_command "$@" >&2; fi
     if ! confirm "$message"; then
         log INFO 'Canceled.'
         exit 0
