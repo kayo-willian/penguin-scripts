@@ -17,3 +17,4 @@ else
     bash tests/post-install.sh
 fi
 bats tests/operations.bats
+bash tests/standalone.sh

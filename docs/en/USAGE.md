@@ -83,3 +83,8 @@ System configuration backups are in the root-only directory `/var/backups/pengui
 See [CONTRIBUTING.md](../../CONTRIBUTING.md) for compatibility checks, service VM tests, automated issue reporting and release criteria.
 
 v1.0.0 passed local ShellCheck, syntax checks, the smoke and post-installation suites, and 13 Bats tests. Live changes to firewalls, SSH, NetworkManager or production services were excluded from local testing. The [roadmap](../../ROADMAP.md) records the completed scope and stable release evidence.
+
+
+## Standalone scripts
+
+To run a single file, see the [standalone guide](../../standalone/README.md). No toolkit clone is required.

@@ -2,6 +2,10 @@
 
 [English](../../CHANGELOG.md)
 
+## Não publicado
+
+- Adicionados scripts Bash independentes e um gerador para manter a lógica alinhada ao toolkit. A tag v1.0.0 permanece intacta.
+
 ## v1.0.0 — Primeira versão estável
 
 - Adicionados comandos de administração de contas locais, permissões, pacotes, serviços, armazenamento, backup de arquivos, timers de usuário e limpeza de cache.

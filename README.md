@@ -31,6 +31,39 @@ It is not an enterprise management platform and does not promise universal compa
 
 [v1.0.0](https://github.com/kayo-willian/penguin-scripts/releases/tag/v1.0.0) is the first stable release. Desktop and server profiles were tested in clean VMs for all three distributions. See the validation limits below.
 
+## Standalone scripts
+
+**No repository clone needed.** The [`standalone/`](standalone/) directory contains 28 self-contained Bash files with toolkit functions embedded. They do not require `core/`, `penguin.sh`, Git, Node.js, ShellCheck or Bats at runtime. Native system commands, internet access for package installation and sudo where applicable are still required.
+
+For example, download only the Nginx installer, inspect it, grant execution permission and preview before applying:
+
+```bash
+curl -fL -o nginx.sh https://raw.githubusercontent.com/kayo-willian/penguin-scripts/main/standalone/services/nginx.sh
+less nginx.sh
+chmod +x nginx.sh
+./nginx.sh --help
+./nginx.sh --dry-run
+./nginx.sh
+```
+
+Alternatively, open a file on GitHub, select **Raw** and save it. If curl is missing, install it with `sudo apt install curl` on Debian/Ubuntu or `sudo dnf install curl` on Fedora.
+
+| Area | Standalone files (select the path) |
+| --- | --- |
+| Post-installation | [`post-install/debian.sh`](standalone/post-install/debian.sh) · [`post-install/fedora.sh`](standalone/post-install/fedora.sh) · [`post-install/ubuntu.sh`](standalone/post-install/ubuntu.sh) |
+| Services | [`services/apache.sh`](standalone/services/apache.sh) · [`services/bind.sh`](standalone/services/bind.sh) · [`services/docker.sh`](standalone/services/docker.sh) · [`services/kea.sh`](standalone/services/kea.sh) · [`services/mariadb.sh`](standalone/services/mariadb.sh) · [`services/nfs.sh`](standalone/services/nfs.sh) · [`services/nginx.sh`](standalone/services/nginx.sh) · [`services/openssh.sh`](standalone/services/openssh.sh) · [`services/podman.sh`](standalone/services/podman.sh) · [`services/postgresql.sh`](standalone/services/postgresql.sh) · [`services/samba.sh`](standalone/services/samba.sh) |
+| Networking | [`networking/manage.sh`](standalone/networking/manage.sh) · [`networking/tailscale.sh`](standalone/networking/tailscale.sh) · [`networking/wireguard.sh`](standalone/networking/wireguard.sh) |
+| Security | [`security/fail2ban.sh`](standalone/security/fail2ban.sh) · [`security/firewall.sh`](standalone/security/firewall.sh) · [`security/manage.sh`](standalone/security/manage.sh) |
+| Monitoring | [`monitoring/grafana.sh`](standalone/monitoring/grafana.sh) · [`monitoring/node-exporter.sh`](standalone/monitoring/node-exporter.sh) · [`monitoring/prometheus.sh`](standalone/monitoring/prometheus.sh) · [`monitoring/zabbix-agent.sh`](standalone/monitoring/zabbix-agent.sh) · [`monitoring/zabbix-server.sh`](standalone/monitoring/zabbix-server.sh) · [`monitoring/zabbix.sh`](standalone/monitoring/zabbix.sh) |
+| Administration | [`administration/manage.sh`](standalone/administration/manage.sh) |
+| Diagnostics | [`diagnostics/report.sh`](standalone/diagnostics/report.sh) |
+
+Service, VPN, Fail2ban and monitoring scripts default to `install` and require confirmation; post-installation scripts prompt for a profile. Firewall and general-purpose modules show help with no arguments. Use `--help` for options. The `zabbix.sh` file selects agent or server. Site-specific configuration and credentials remain the operator's responsibility.
+
+Examples: `./nginx.sh status`, `./fedora.sh --profile desktop --dry-run`, `./wireguard.sh --dry-run`, `./firewall.sh --dry-run install nftables`, `./zabbix.sh --dry-run server install`.
+
+See the [standalone guide](standalone/README.md) for instructions and limits. These new files derive from the v1.0.0 toolkit but are not included in the original stable tag; that release's VM tests are not exhaustive validation of the standalone edition.
+
 ## Getting started from scratch
 
 ### 1. Install prerequisites
@@ -164,6 +197,8 @@ penguin-scripts/
 │   ├── security/
 │   ├── monitoring/
 │   └── diagnostics/
+├── standalone/            # Self-contained scripts / scripts independentes
+├── tools/                 # Standalone generator
 ├── docs/
 │   ├── en/                # Detailed English guide
 │   ├── pt-BR/             # Documentação em português

@@ -83,3 +83,8 @@ Os backups de configuração do sistema ficam em `/var/backups/penguin-scripts`,
 O [guia de contribuição](CONTRIBUTING.md) descreve as verificações de compatibilidade, os testes em VMs, as issues automáticas e os critérios de publicação.
 
 A v1.0.0 passou localmente pelo ShellCheck, pela verificação de sintaxe, pelas suítes de verificação e de pós-instalação e pelos 13 testes Bats. Alterações reais em firewalls, SSH, NetworkManager e serviços de produção ficaram fora dos testes locais. O [roadmap](ROADMAP.md) registra o escopo concluído e as evidências da versão estável.
+
+
+## Scripts independentes
+
+Para executar um único arquivo, consulte o [guia standalone](../../standalone/README.md). Não é necessário clonar o toolkit.

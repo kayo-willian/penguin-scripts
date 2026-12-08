@@ -31,6 +31,39 @@ Não é uma solução corporativa de gerenciamento nem promete compatibilidade u
 
 A [v1.0.0](https://github.com/kayo-willian/penguin-scripts/releases/tag/v1.0.0) é a primeira versão estável. Perfis desktop e servidor foram testados em VMs limpas das três distribuições. Consulte os limites da validação abaixo.
 
+## Scripts independentes (standalone)
+
+**Não precisa clonar o repositório.** A pasta [`standalone/`](../../standalone/) contém 28 arquivos Bash autossuficientes, com as funções do toolkit incorporadas. Não precisam de `core/`, `penguin.sh`, Git, Node.js, ShellCheck ou Bats para executar. Ainda precisam dos comandos nativos do sistema, internet para instalar pacotes e sudo quando aplicável.
+
+Por exemplo, baixe somente o instalador do Nginx, leia o código, dê permissão e simule antes de aplicar:
+
+```bash
+curl -fL -o nginx.sh https://raw.githubusercontent.com/kayo-willian/penguin-scripts/main/standalone/services/nginx.sh
+less nginx.sh
+chmod +x nginx.sh
+./nginx.sh --help
+./nginx.sh --dry-run
+./nginx.sh
+```
+
+Também é possível abrir o arquivo no GitHub, clicar em **Raw** e salvá-lo. Caso não tenha curl, instale com `sudo apt install curl` no Debian/Ubuntu ou `sudo dnf install curl` no Fedora.
+
+| Área | Arquivos independentes (clique no caminho) |
+| --- | --- |
+| Pós-instalação | [`post-install/debian.sh`](../../standalone/post-install/debian.sh) · [`post-install/fedora.sh`](../../standalone/post-install/fedora.sh) · [`post-install/ubuntu.sh`](../../standalone/post-install/ubuntu.sh) |
+| Serviços | [`services/apache.sh`](../../standalone/services/apache.sh) · [`services/bind.sh`](../../standalone/services/bind.sh) · [`services/docker.sh`](../../standalone/services/docker.sh) · [`services/kea.sh`](../../standalone/services/kea.sh) · [`services/mariadb.sh`](../../standalone/services/mariadb.sh) · [`services/nfs.sh`](../../standalone/services/nfs.sh) · [`services/nginx.sh`](../../standalone/services/nginx.sh) · [`services/openssh.sh`](../../standalone/services/openssh.sh) · [`services/podman.sh`](../../standalone/services/podman.sh) · [`services/postgresql.sh`](../../standalone/services/postgresql.sh) · [`services/samba.sh`](../../standalone/services/samba.sh) |
+| Redes | [`networking/manage.sh`](../../standalone/networking/manage.sh) · [`networking/tailscale.sh`](../../standalone/networking/tailscale.sh) · [`networking/wireguard.sh`](../../standalone/networking/wireguard.sh) |
+| Segurança | [`security/fail2ban.sh`](../../standalone/security/fail2ban.sh) · [`security/firewall.sh`](../../standalone/security/firewall.sh) · [`security/manage.sh`](../../standalone/security/manage.sh) |
+| Monitoramento | [`monitoring/grafana.sh`](../../standalone/monitoring/grafana.sh) · [`monitoring/node-exporter.sh`](../../standalone/monitoring/node-exporter.sh) · [`monitoring/prometheus.sh`](../../standalone/monitoring/prometheus.sh) · [`monitoring/zabbix-agent.sh`](../../standalone/monitoring/zabbix-agent.sh) · [`monitoring/zabbix-server.sh`](../../standalone/monitoring/zabbix-server.sh) · [`monitoring/zabbix.sh`](../../standalone/monitoring/zabbix.sh) |
+| Administração | [`administration/manage.sh`](../../standalone/administration/manage.sh) |
+| Diagnóstico | [`diagnostics/report.sh`](../../standalone/diagnostics/report.sh) |
+
+Os scripts de serviços, VPNs, Fail2ban e monitoramento usam `install` como ação padrão e solicitam confirmação; os instaladores de pós-instalação pedem o perfil. Firewall e módulos gerais mostram a ajuda quando executados sem argumentos. Use `--help` para as opções. O arquivo `zabbix.sh` seleciona agente ou servidor. Configuração dos serviços e credenciais continuam sob responsabilidade do operador.
+
+Exemplos: `./nginx.sh status`, `./fedora.sh --profile desktop --dry-run`, `./wireguard.sh --dry-run`, `./firewall.sh --dry-run install nftables`, `./zabbix.sh --dry-run server install`.
+
+Consulte o [guia standalone](../../standalone/README.md) para instruções e limites. Os novos arquivos derivam do toolkit v1.0.0, mas não integram a tag estável original; os testes em VMs daquela versão não equivalem à validação completa da edição standalone.
+
 ## Começando do zero
 
 ### 1. Instale os requisitos
@@ -164,6 +197,8 @@ penguin-scripts/
 │   ├── security/
 │   ├── monitoring/
 │   └── diagnostics/
+├── standalone/            # Self-contained scripts / scripts independentes
+├── tools/                 # Standalone generator
 ├── docs/
 │   ├── en/                # Detailed English guide
 │   ├── pt-BR/             # Documentação em português

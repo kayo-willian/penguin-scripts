@@ -28,3 +28,8 @@ An authoring bot or AI agent may propose, explain and test a change. A human mai
 ## Release gate
 
 Review the [roadmap](ROADMAP.md) and resolve open stability items. Check the exact release commit with the test suite, the three-distribution compatibility matrix and service VM tests. Use clean supported guests to verify the post-install profiles and representative privileged workflows, including configuration backup and recovery. Document any distribution-specific assumptions in both languages. A human maintainer reviews the evidence and authorizes the stable tag and GitHub release.
+
+
+## Standalone maintenance
+
+Edit the canonical modules or `tools/generate-standalone.mjs`, not generated copies. With Node.js in the development environment, run `node tools/generate-standalone.mjs` and `node tools/generate-standalone.mjs --check` from the root. Run `bash tests/standalone.sh` for syntax, help and isolated preview checks. End users need neither Node.js nor test tools.

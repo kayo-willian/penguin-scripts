@@ -2,6 +2,10 @@
 
 [Português (Brasil)](docs/pt-BR/CHANGELOG.md)
 
+## Unreleased
+
+- Added standalone Bash scripts and a generator to keep their logic aligned with the toolkit. The v1.0.0 tag remains unchanged.
+
 ## v1.0.0 — First stable release
 
 - Added administration commands for local accounts, permissions, packages, services, storage, per-file backups, user timers and cache cleanup.

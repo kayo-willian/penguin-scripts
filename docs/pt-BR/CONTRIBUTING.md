@@ -28,3 +28,8 @@ Um bot ou agente de IA pode propor, explicar e testar mudanças. Um mantenedor h
 ## Critérios de publicação
 
 Revise o [roadmap](ROADMAP.md) e resolva as pendências de estabilidade. Confira o commit exato da versão com a suíte, a matriz de três distribuições e os testes de serviços em VMs. Use convidados limpos para validar os perfis de pós-instalação e fluxos privilegiados representativos, incluindo backup e recuperação da configuração. Documente particularidades por distribuição nos dois idiomas. Um mantenedor humano revisa as evidências e autoriza a tag estável e a publicação no GitHub.
+
+
+## Manutenção dos scripts independentes
+
+Edite os módulos originais ou `tools/generate-standalone.mjs`, não as cópias geradas. Com Node.js no ambiente de desenvolvimento, rode `node tools/generate-standalone.mjs` e `node tools/generate-standalone.mjs --check` na raiz. Execute `bash tests/standalone.sh` para conferir sintaxe, ajuda e simulações isoladas. O usuário final não precisa de Node.js ou ferramentas de teste.
