@@ -21,13 +21,13 @@ expect_status() {
 
 cli=$root/penguin.sh
 "$cli" --help | grep 'Usage:'
-"$cli" --version | grep -Fx 'Penguin Scripts v0.2.0'
+"$cli" --version | grep -Fx 'Penguin Scripts v1.0.0-rc.1'
 "$cli" --list >modules
 grep -F 'Ubuntu 26.04' modules
 grep -F 'Fedora 45' modules
 "$cli" --system | grep 'Architecture:'
 printf 'invalid\n0\n' | "$cli" >menu 2>prompt
-grep -F 'Planned:' menu
+grep -F '7) Diagnostics' menu
 grep -F 'Invalid option' prompt
 "$cli" </dev/null >/dev/null 2>prompt
 

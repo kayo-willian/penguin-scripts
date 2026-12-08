@@ -15,7 +15,7 @@ With no arguments, open the interactive menu.
   -V, --version    Show the toolkit version
   -l, --list       List available modules
       --system     Show detected distribution, version, variant and architecture
-  -r, --run        Run auto, debian, ubuntu or fedora (add --help for options)
+  -r, --run        Run a module (use --list and add --help for options)
 HELP
 }
 
@@ -23,7 +23,11 @@ list_modules() {
     printf '%s\n' 'Post-installation' \
         '  debian  Debian 13 (amd64)' \
         '  ubuntu  Ubuntu 26.04 LTS (amd64)' \
-        '  fedora  Fedora 45 (x86_64)'
+        '  fedora  Fedora 45 (x86_64)' \
+        '  auto  Select the detected distribution' \
+        'Operations' '  admin  System administration' '  services  Service management' \
+        '  network  Network profiles and tunnels' '  security  Hardening and auditing' \
+        '  monitoring  Monitoring components' '  diagnostics  System information and reports'
 }
 
 run_module() {
@@ -40,6 +44,12 @@ run_module() {
     fi
     case $module in
         debian|ubuntu|fedora) exec bash "$project_dir/scripts/post-install/$module.sh" "$@" ;;
+        admin) exec bash "$project_dir/scripts/administration/manage.sh" "$@" ;;
+        services) exec bash "$project_dir/scripts/services/manage.sh" "$@" ;;
+        network) exec bash "$project_dir/scripts/networking/manage.sh" "$@" ;;
+        security) exec bash "$project_dir/scripts/security/manage.sh" "$@" ;;
+        monitoring) exec bash "$project_dir/scripts/monitoring/manage.sh" "$@" ;;
+        diagnostics) exec bash "$project_dir/scripts/diagnostics/report.sh" "$@" ;;
         *) die 2 "Unknown module: $module. Use --list." ;;
     esac
 }
@@ -53,18 +63,23 @@ show_system() {
 
 menu() {
     local choice
-    printf 'Penguin Scripts v0.2.0\n\n'
+    printf 'Penguin Scripts v1.0.0-rc.1\n\n'
     show_system
-    printf '\n%s\n' 'Post-installation (available on the listed targets)' \
-        '  1) Select a profile for the detected distribution' \
-        'Planned: Administration, Services, Networking, Security, Monitoring and Diagnostics' '  0) Exit'
+    printf '\n%s\n' '1) Post-installation profile' '2) Administration' '3) Services' \
+        '4) Networking' '5) Security' '6) Monitoring' '7) Diagnostics' '0) Exit'
     while true; do
         printf 'Choose an option: ' >&2
         IFS= read -r choice || return 0
         case $choice in
             1) run_module auto ;;
+            2) run_module admin --help ;;
+            3) run_module services --help ;;
+            4) run_module network --help ;;
+            5) run_module security --help ;;
+            6) run_module monitoring --help ;;
+            7) run_module diagnostics --help ;;
             0) return 0 ;;
-            *) log WARN 'Invalid option. Choose 0 or 1.' ;;
+            *) log WARN 'Invalid option. Choose 0 through 7.' ;;
         esac
     done
 }
@@ -75,7 +90,7 @@ case ${1:-} in
         (( $# == 1 )) || die 2 'Unexpected arguments. Use --help.'
         case $1 in
             -h|--help) usage ;;
-            -V|--version) printf 'Penguin Scripts v0.2.0\n' ;;
+            -V|--version) printf 'Penguin Scripts v1.0.0-rc.1\n' ;;
             -l|--list) list_modules ;;
             --system) show_system ;;
         esac
