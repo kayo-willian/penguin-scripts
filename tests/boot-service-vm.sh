@@ -40,7 +40,7 @@ cleanup() {
 }
 trap cleanup EXIT
 cd "$workspace"
-curl -fLsS --retry 3 --max-time 300 "$base/$image" -o "$image"
+curl -fLsS --connect-timeout 15 --retry 2 --retry-max-time 360 --max-time 300 "$base/$image" -o "$image"
 curl -fLsS --retry 3 --max-time 60 "$base/$checksum" -o checksum
 "$hash" --ignore-missing -c checksum
 qemu-img create -f qcow2 -F qcow2 -b "$workspace/$image" guest.qcow2 12G
@@ -58,10 +58,12 @@ ssh_pwauth: false
 CLOUD
 printf 'instance-id: penguin-ci\nlocal-hostname: penguin-ci\n' >meta-data
 cloud-localds seed.img user-data meta-data
-acceleration=tcg
-if [[ -r /dev/kvm && -w /dev/kvm ]]; then acceleration=kvm; fi
+acceleration=tcg cpu=max
+if [[ -r /dev/kvm && -w /dev/kvm ]]; then
+    acceleration=kvm cpu=host
+fi
 port=22282
-qemu-system-x86_64 -accel "$acceleration" -m 3072 -smp 2 -display none \
+qemu-system-x86_64 -accel "$acceleration" -cpu "$cpu" -m 3072 -smp 2 -display none \
     -serial file:console.log -drive file=guest.qcow2,if=virtio,format=qcow2 \
     -drive file=seed.img,if=virtio,format=raw \
     -nic "user,hostfwd=tcp:127.0.0.1:$port-:22" &
@@ -72,7 +74,7 @@ guest=penguin@127.0.0.1
 ready=0
 for (( attempt=1; attempt<=90; attempt++ )); do
     kill -0 "$qemu_pid" || exit 1
-    if ssh "${ssh_args[@]}" -p "$port" "$guest" true 2>/dev/null; then ready=1; break; fi
+    if timeout 8s ssh "${ssh_args[@]}" -p "$port" "$guest" true 2>/dev/null; then ready=1; break; fi
     sleep 5
 done
 (( ready )) || { printf 'SSH did not become ready in the guest.\n' >&2; exit 1; }
