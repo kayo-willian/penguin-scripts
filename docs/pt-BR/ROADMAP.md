@@ -85,10 +85,12 @@ Os itens marcados indicam comandos implementados. A seção de estabilidade regi
 - [x] Dependabot
 - [x] ShellCheck e Bats
 - [x] Testes automatizados em Debian, Ubuntu e Fedora
-- [ ] Validar a matriz de testes de serviços em máquinas virtuais
+- [x] Testes básicos de serviços em máquinas virtuais
 - [x] Abertura automática de issues em caso de falhas
 - [x] Avaliação de Copilot e agentes de IA para manutenção
 - [x] Política de revisão de alterações automatizadas
 - [x] Documentação de contribuição e manutenção
 - [ ] Verificar fluxos privilegiados representativos em convidados limpos, incluindo backup e recuperação de configuração
 - [ ] Publicar a primeira versão estável
+
+A [matriz de serviços](https://github.com/kayo-willian/penguin-scripts/actions/runs/48084488009) aprovou as verificações de OpenSSH e Nginx no Debian, Ubuntu e Fedora. A [matriz de instalações limpas](https://github.com/kayo-willian/penguin-scripts/actions/runs/48083871364) aprovou os três perfis servidor.

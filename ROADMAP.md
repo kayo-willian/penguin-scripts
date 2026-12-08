@@ -96,10 +96,12 @@ The feature checklists cover implemented commands. Plans, validation and local f
 - [x] ShellCheck
 - [x] Bats
 - [x] Automated tests on Debian, Ubuntu and Fedora
-- [ ] Validate the service VM matrix
+- [x] Service smoke tests in virtual machines
 - [x] Automatic issue creation on failures
 - [x] Evaluate Copilot and AI agents for maintenance
 - [x] Review policy for automated changes
 - [x] Contribution and maintenance documentation
 - [ ] Verify representative privileged workflows, including configuration backup and recovery, on supported clean guests
 - [ ] Publish the first stable release
+
+The [service smoke matrix](https://github.com/kayo-willian/penguin-scripts/actions/runs/48084488009) passed OpenSSH and Nginx checks on Debian, Ubuntu and Fedora. The [clean installation matrix](https://github.com/kayo-willian/penguin-scripts/actions/runs/48083871364) passed all three server profiles.
