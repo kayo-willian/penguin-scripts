@@ -48,3 +48,18 @@ if systemctl is-active --quiet nginx.service; then
     printf 'Nginx still running after stop.\n' >&2
     exit 1
 fi
+
+# Stage hardening and verify backup/recovery without reloading the SSH daemon.
+dropin=/etc/ssh/sshd_config.d/00-penguin-hardening.conf
+if sudo test -e "$dropin"; then
+    printf 'Expected a guest with no Penguin SSH configuration.\n' >&2
+    exit 1
+fi
+printf 'y\n' | ./penguin.sh --run security ssh-harden
+printf 'y\n' | ./penguin.sh --run security ssh-harden
+saved=$(sudo find /var/backups/penguin-scripts -type f -name original -print -quit)
+[[ -n $saved && $(sudo cat "$saved") == "$(sudo cat "$dropin")" ]]
+sudo cp -a -- "$saved" "$dropin"
+./penguin.sh --run services check openssh
+sudo rm -- "$dropin"
+./penguin.sh --run services check openssh
