@@ -2,7 +2,7 @@
 
 [Português (Brasil)](docs/pt-BR/README.md)
 
-Penguin Scripts is a Bash toolkit for GNU/Linux automation and administration. The v1.0.0-rc.1 candidate includes post-installation profiles and modules for administration, services, networking, security and diagnostics.
+Penguin Scripts is a Bash toolkit for GNU/Linux automation and administration. v1.0.0 includes post-installation profiles and modules for administration, services, networking, security and diagnostics.
 
 | Target | Architecture checked against the package indexes |
 | --- | --- |
@@ -64,7 +64,7 @@ See the [roadmap](ROADMAP.md), [changelog](CHANGELOG.md) and [MIT license](LICEN
 
 ## Administration, services and monitoring
 
-The release candidate adds modules for the remaining areas. Use `--list` and each module's `--help` to see all commands. For mutating commands in these modules, put `--dry-run` immediately before the action.
+The stable release adds modules for the remaining areas. Use `--list` and each module's `--help` to see all commands. For mutating commands in these modules, put `--dry-run` immediately before the action.
 
 ```bash
 ./penguin.sh --run admin storage
@@ -91,4 +91,4 @@ System configuration backups are in the root-only directory `/var/backups/pengui
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for compatibility checks, service VM tests, automated issue reporting and release criteria.
 
-The candidate passed local ShellCheck, syntax checks, the smoke and post-installation suites, and 13 Bats tests. Live changes to firewalls, SSH, NetworkManager or production services were excluded from local testing. The [roadmap](ROADMAP.md) tracks remaining integration and stability checks.
+v1.0.0 passed local ShellCheck, syntax checks, the smoke and post-installation suites, and 13 Bats tests. Live changes to firewalls, SSH, NetworkManager or production services were excluded from local testing. The [roadmap](ROADMAP.md) tracks remaining integration and stability checks.

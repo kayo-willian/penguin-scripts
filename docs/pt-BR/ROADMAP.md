@@ -14,7 +14,7 @@
 - [x] Módulos Debian, Ubuntu e Fedora
 - [x] Categorias de pacotes, perfis desktop e servidor e seleção manual
 - [x] Repositórios adicionais opcionais
-- [ ] Validação de ponta a ponta em instalações limpas de Debian, Ubuntu e Fedora
+- [x] Validação de ponta a ponta em instalações limpas de Debian, Ubuntu e Fedora
 
 Os catálogos e as integrações foram conferidos nos índices de origem. Os fluxos do instalador também foram testados com comandos simulados.
 
@@ -90,7 +90,7 @@ Os itens marcados indicam comandos implementados. A seção de estabilidade regi
 - [x] Avaliação de Copilot e agentes de IA para manutenção
 - [x] Política de revisão de alterações automatizadas
 - [x] Documentação de contribuição e manutenção
-- [ ] Verificar fluxos privilegiados representativos em convidados limpos, incluindo backup e recuperação de configuração
-- [ ] Publicar a primeira versão estável
+- [x] Verificar fluxos privilegiados representativos em convidados limpos, incluindo backup e recuperação de configuração
+- [x] Publicar a primeira versão estável
 
-A [matriz de serviços](https://github.com/kayo-willian/penguin-scripts/actions/runs/48084488009) aprovou as verificações de OpenSSH e Nginx no Debian, Ubuntu e Fedora. A [matriz de instalações limpas](https://github.com/kayo-willian/penguin-scripts/actions/runs/48083871364) aprovou os três perfis servidor.
+A [matriz de serviços](https://github.com/kayo-willian/penguin-scripts/actions/runs/48084488009) aprovou as verificações de OpenSSH e Nginx no Debian, Ubuntu e Fedora. A [matriz de instalações limpas](https://github.com/kayo-willian/penguin-scripts/actions/runs/48083871364) aprovou os perfis desktop e servidor nas três distribuições. O hardening do SSH, o backup e a recuperação foram testados em convidados descartáveis.

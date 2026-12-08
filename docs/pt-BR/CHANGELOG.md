@@ -2,7 +2,7 @@
 
 [English](../../CHANGELOG.md)
 
-## v1.0.0-rc.1 — Candidata à estabilização
+## v1.0.0 — Primeira versão estável
 
 - Adicionados comandos de administração de contas locais, permissões, pacotes, serviços, armazenamento, backup de arquivos, timers de usuário e limpeza de cache.
 - Adicionado gerenciamento de serviços por distribuição, edição de perfis do NetworkManager, WireGuard e Tailscale.

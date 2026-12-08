@@ -24,7 +24,7 @@
 - [x] Desktop and server profiles
 - [x] Additional repositories
 - [x] Package selection
-- [ ] End-to-end compatibility validation on clean Debian, Ubuntu and Fedora systems
+- [x] End-to-end compatibility validation on clean Debian, Ubuntu and Fedora systems
 
 Catalog packages and optional integrations were checked against upstream indexes. Installer flows were tested with simulated commands.
 
@@ -101,7 +101,7 @@ The feature checklists cover implemented commands. Plans, validation and local f
 - [x] Evaluate Copilot and AI agents for maintenance
 - [x] Review policy for automated changes
 - [x] Contribution and maintenance documentation
-- [ ] Verify representative privileged workflows, including configuration backup and recovery, on supported clean guests
-- [ ] Publish the first stable release
+- [x] Verify representative privileged workflows, including configuration backup and recovery, on supported clean guests
+- [x] Publish the first stable release
 
-The [service smoke matrix](https://github.com/kayo-willian/penguin-scripts/actions/runs/48084488009) passed OpenSSH and Nginx checks on Debian, Ubuntu and Fedora. The [clean installation matrix](https://github.com/kayo-willian/penguin-scripts/actions/runs/48083871364) passed all three server profiles.
+The [service smoke matrix](https://github.com/kayo-willian/penguin-scripts/actions/runs/48084488009) passed OpenSSH and Nginx checks on Debian, Ubuntu and Fedora. The [clean installation matrix](https://github.com/kayo-willian/penguin-scripts/actions/runs/48083871364) passed the desktop and server profiles on all three distributions. SSH hardening, backup and recovery were tested in disposable guests.

@@ -63,7 +63,7 @@ show_system() {
 
 menu() {
     local choice
-    printf 'Penguin Scripts v1.0.0-rc.1\n\n'
+    printf 'Penguin Scripts v1.0.0\n\n'
     show_system
     printf '\n%s\n' '1) Post-installation profile' '2) Administration' '3) Services' \
         '4) Networking' '5) Security' '6) Monitoring' '7) Diagnostics' '0) Exit'
@@ -90,7 +90,7 @@ case ${1:-} in
         (( $# == 1 )) || die 2 'Unexpected arguments. Use --help.'
         case $1 in
             -h|--help) usage ;;
-            -V|--version) printf 'Penguin Scripts v1.0.0-rc.1\n' ;;
+            -V|--version) printf 'Penguin Scripts v1.0.0\n' ;;
             -l|--list) list_modules ;;
             --system) show_system ;;
         esac

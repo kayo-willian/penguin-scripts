@@ -21,7 +21,7 @@ expect_status() {
 
 cli=$root/penguin.sh
 "$cli" --help | grep 'Usage:'
-"$cli" --version | grep -Fx 'Penguin Scripts v1.0.0-rc.1'
+"$cli" --version | grep -Fx 'Penguin Scripts v1.0.0'
 "$cli" --list >modules
 grep -F 'Ubuntu 26.04' modules
 grep -F 'Fedora 45' modules

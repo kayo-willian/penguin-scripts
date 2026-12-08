@@ -2,7 +2,7 @@
 
 [English](../../README.md)
 
-Penguin Scripts é um toolkit em Bash para automação e administração de sistemas GNU/Linux. A candidata v1.0.0-rc.1 inclui perfis de pós-instalação e módulos de administração, serviços, rede, segurança e diagnóstico.
+Penguin Scripts é um toolkit em Bash para automação e administração de sistemas GNU/Linux. A v1.0.0 inclui perfis de pós-instalação e módulos de administração, serviços, rede, segurança e diagnóstico.
 
 | Distribuição-alvo | Arquitetura conferida nos índices de pacotes |
 | --- | --- |
@@ -64,7 +64,7 @@ Consulte o [roadmap](ROADMAP.md), o [histórico de alterações](CHANGELOG.md) e
 
 ## Administração, serviços e monitoramento
 
-A versão candidata adiciona módulos para as áreas restantes. Use `--list` e o `--help` de cada módulo para ver todos os comandos. Em operações que alteram o sistema, coloque `--dry-run` imediatamente antes da ação.
+A versão estável adiciona módulos para as áreas restantes. Use `--list` e o `--help` de cada módulo para ver todos os comandos. Em operações que alteram o sistema, coloque `--dry-run` imediatamente antes da ação.
 
 ```bash
 ./penguin.sh --run admin storage
@@ -91,4 +91,4 @@ Os backups de configuração do sistema ficam em `/var/backups/penguin-scripts`,
 
 O [guia de contribuição](CONTRIBUTING.md) descreve as verificações de compatibilidade, os testes em VMs, as issues automáticas e os critérios de publicação.
 
-A candidata passou localmente pelo ShellCheck, pela verificação de sintaxe, pelas suítes de verificação e de pós-instalação e pelos 13 testes Bats. Alterações reais em firewalls, SSH, NetworkManager e serviços de produção ficaram fora dos testes locais. O [roadmap](ROADMAP.md) acompanha as validações de integração e estabilidade pendentes.
+A v1.0.0 passou localmente pelo ShellCheck, pela verificação de sintaxe, pelas suítes de verificação e de pós-instalação e pelos 13 testes Bats. Alterações reais em firewalls, SSH, NetworkManager e serviços de produção ficaram fora dos testes locais. O [roadmap](ROADMAP.md) acompanha as validações de integração e estabilidade pendentes.
