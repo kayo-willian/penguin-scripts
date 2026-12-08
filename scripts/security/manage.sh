@@ -12,12 +12,17 @@ port_rule() {
 }
 
 check_sshd() {
-    local settings
+    local settings directive failed=0
     admin sshd -t || return
     settings=$(admin sshd -T) || return
-    grep -Fxq 'permitrootlogin no' <<< "$settings" &&
-        grep -Fxq 'permitemptypasswords no' <<< "$settings" &&
-        grep -Fxq 'x11forwarding no' <<< "$settings"
+    for directive in permitrootlogin permitemptypasswords x11forwarding; do
+        if ! grep -Fxq "$directive no" <<< "$settings"; then
+            log ERROR "Expected $directive no. Review earlier OpenSSH settings."
+            grep "^$directive " <<< "$settings" >&2 || true
+            failed=1
+        fi
+    done
+    return "$failed"
 }
 
 write_dropin() (
@@ -118,7 +123,7 @@ HELP
         admin ufw "$@" ;;
     ssh-harden)
         arity 0 "$@"
-        target=/etc/ssh/sshd_config.d/00-penguin-hardening.conf
+        target=/etc/ssh/sshd_config.d/00-00-penguin-hardening.conf
         plan 'Stage SSH hardening, disabling root login, empty passwords and X11 forwarding?' "$target"
         admin sshd -t
         write_dropin "$target" $'PermitRootLogin no\nPermitEmptyPasswords no\nX11Forwarding no' check_sshd ;;

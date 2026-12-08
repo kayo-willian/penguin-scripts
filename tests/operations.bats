@@ -107,7 +107,7 @@ MOCK
     [ "$status" -eq 2 ]
     run "$cli" --run security --dry-run ssh-harden
     [ "$status" -eq 0 ]
-    [[ $output == *"00-penguin-hardening.conf"* ]]
+    [[ $output == *"00-00-penguin-hardening.conf"* ]]
     [ ! -e "$TRACE" ]
 }
 

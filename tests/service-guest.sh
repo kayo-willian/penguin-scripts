@@ -50,7 +50,7 @@ if systemctl is-active --quiet nginx.service; then
 fi
 
 # Stage hardening and verify backup/recovery without reloading the SSH daemon.
-dropin=/etc/ssh/sshd_config.d/00-penguin-hardening.conf
+dropin=/etc/ssh/sshd_config.d/00-00-penguin-hardening.conf
 if sudo test -e "$dropin"; then
     printf 'Expected a guest with no Penguin SSH configuration.\n' >&2
     exit 1
