@@ -1,94 +1,205 @@
+<div align="center">
+
 # Penguin Scripts
 
-[Português (Brasil)](docs/pt-BR/README.md)
+**My personal GNU/Linux script toolkit**
 
-Penguin Scripts is a Bash toolkit for GNU/Linux automation and administration. v1.0.0 includes post-installation profiles and modules for administration, services, networking, security and diagnostics.
+Post-installation · Administration · Services · Networking · Security · Monitoring
 
-| Target | Architecture checked against the package indexes |
-| --- | --- |
-| Debian 13 (Trixie) | amd64 |
-| Ubuntu 26.04 LTS (Resolute) | amd64 |
-| Fedora 45 | x86_64 on editions with DNF |
+[![Release](https://img.shields.io/github/v/release/kayo-willian/penguin-scripts?style=flat-square)](https://github.com/kayo-willian/penguin-scripts/releases/latest)
+[![Compatibility](https://github.com/kayo-willian/penguin-scripts/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kayo-willian/penguin-scripts/actions/workflows/ci.yml)
+[![Bash](https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white)](penguin.sh)
+[![License: MIT](https://img.shields.io/badge/License-MIT-2563EB?style=flat-square)](LICENSE)
 
-## Get started
+**English** · [Português (Brasil)](docs/pt-BR/README.md)
 
-Install Git and Bash through your distribution's package manager if needed. Clone and run as a regular user. System installation also requires sudo, APT or DNF, and access to the selected repositories. Ubuntu categories can require Universe or Multiverse to be enabled.
+</div>
+
+## About
+
+Penguin Scripts is a **personal, open-source project**. It collects scripts I prepare for reuse on my own GNU/Linux workstations, servers and lab environments instead of repeating manual configuration. The code is shared under the MIT license for others to inspect, adapt and use.
+
+It is not an enterprise management platform and does not promise universal compatibility. Review the operations before running them, particularly on systems containing important data.
+
+## Target distributions
+
+| Distribution | Architecture | Post-installation script |
+| --- | --- | --- |
+| Debian 13 (Trixie) | amd64 | [debian.sh](scripts/post-install/debian.sh) |
+| Ubuntu 26.04 LTS (Resolute) | amd64 | [ubuntu.sh](scripts/post-install/ubuntu.sh) |
+| Fedora 45 (editions with DNF) | x86_64 | [fedora.sh](scripts/post-install/fedora.sh) |
+
+[v1.0.0](https://github.com/kayo-willian/penguin-scripts/releases/tag/v1.0.0) is the first stable release. Desktop and server profiles were tested in clean VMs for all three distributions. See the validation limits below.
+
+## Getting started from scratch
+
+### 1. Install prerequisites
+
+In a terminal, run only the command for your distribution. Internet access and an account with sudo access are required for package installation and administrative changes.
+
+**Debian / Ubuntu**
+
+```bash
+sudo apt update
+sudo apt install git bash
+```
+
+**Fedora**
+
+```bash
+sudo dnf install git bash
+```
+
+### 2. Clone the repository
 
 ```bash
 git clone https://github.com/kayo-willian/penguin-scripts.git
 cd penguin-scripts
-./penguin.sh
-./penguin.sh --system
-./penguin.sh --list
-./penguin.sh --run auto --help
-./penguin.sh --run auto --profile desktop --dry-run
-./penguin.sh --run debian --profile server
-./penguin.sh --run ubuntu --category development --category containers --dry-run
-./penguin.sh --run fedora --category multimedia --repo rpmfusion --dry-run
 ```
 
-`auto` chooses a module from the detected distribution. Named modules also check the running release and architecture. You can run `bash scripts/post-install/debian.sh` with the same options. The original `bash docs/ubuntu.sh` and `bash docs/fedora.sh` entry points open profile selection and accept those options too.
+To use the exact validated release rather than the current main branch, optionally run:
 
-## Profiles and categories
+```bash
+git checkout v1.0.0
+```
 
-| Profile | Categories |
+Run all remaining examples from the repository root.
+
+### 3. Inspect the environment and open the menu
+
+```bash
+./penguin.sh --version
+./penguin.sh --system
+./penguin.sh --list
+./penguin.sh
+```
+
+Executable scripts already have the executable bit set in Git. If needed, use `bash penguin.sh` instead of `./penguin.sh`. Do not run the entire toolkit with sudo: modules request privileges when needed. The menu opens post-installation profile selection; other entries show the corresponding module's help.
+
+### 4. Run the correct installer
+
+Preview the installation first:
+
+```bash
+./penguin.sh --run auto --profile desktop --dry-run
+```
+
+To apply it, review the plan and remove `--dry-run`. To run a script directly, choose **only** the line for your distribution:
+
+```bash
+# Debian 13
+bash scripts/post-install/debian.sh --profile desktop
+
+# Ubuntu 26.04 LTS
+bash scripts/post-install/ubuntu.sh --profile desktop
+
+# Fedora 45
+bash scripts/post-install/fedora.sh --profile desktop
+```
+
+Replace `desktop` with `server` for a server, or use `--profile custom` to select categories. The `--run auto` option detects the distribution; named installers verify the running release and architecture. A full system upgrade is optional (`--upgrade`).
+
+## Profiles and integrations
+
+| Profile | Purpose |
 | --- | --- |
-| `desktop` | `essential`, `administration`, `networking`, `development`, `security`, `desktop`, `multimedia` |
-| `server` | `essential`, `administration`, `networking`. APT recommendations and DNF weak dependencies are omitted. |
-| `custom` | Choose from `essential`, `administration`, `networking`, `development`, `security`, `desktop`, `multimedia`, `virtualization`, `containers` and `flatpak`. |
+| `desktop` | Essentials, administration, networking, development, security, graphical apps and multimedia |
+| `server` | Essentials, administration and networking; skips APT recommendations and DNF weak dependencies |
+| `custom` | Category selection, including virtualization, containers and Flatpak |
 
-Repeat `--category NAME` to select multiple categories. Categories supplied on the command line imply `custom`. With no profile or categories, the installer asks for a profile. Enter a blank line or close input to cancel. `--dry-run` shows the plan without running sudo, refreshing package metadata, configuring repositories or installing anything.
+```bash
+./penguin.sh --run auto --category development --category containers --dry-run
+```
 
-## Optional repositories
+Docker, Tailscale, VS Code, Mullvad Browser and RPM Fusion (Fedora only) integrations are optional. Flatpak/Flathub is also optional. See the [full usage guide](docs/en/USAGE.md) for categories, repositories, requirements and examples.
 
-- Repeat `--repo docker`, `--repo tailscale`, `--repo vscode` or `--repo mullvad` to enable that vendor's repository and install its packages. Graphical integrations are unavailable in the server profile.
-- On Fedora, `--repo rpmfusion` adds codecs for `multimedia` and VirtualBox packages for `virtualization`, depending on the selected categories. Fedora's default plan uses FFmpeg Free. RPM Fusion does not force FFmpeg replacement.
-- The `flatpak` category installs Flatpak and opts into the signed Flathub remote for the current user. If adding that remote changes an existing Flatpak configuration, the installer first copies it to `${XDG_STATE_HOME:-$HOME/.local/state}/penguin-scripts/backups`.
+## Script catalog
 
-APT integrations use a separate signing key for each source. DNF checks package signatures and uses Fedora's `distribution-gpg-keys` package for RPM Fusion. Existing APT and DNF source files are left in place. Review existing or manually disabled sources if a package has no candidate. External APT integrations require `curl` to be present before starting.
+Each module can be invoked through the CLI or run directly with Bash. Select a path to inspect the source.
 
-## Post-installation safety and validation
+| Area | File | Help command |
+| --- | --- | --- |
+| Post-installation: Debian | [`scripts/post-install/debian.sh`](scripts/post-install/debian.sh) | `./penguin.sh --run debian --help` |
+| Post-installation: Ubuntu | [`scripts/post-install/ubuntu.sh`](scripts/post-install/ubuntu.sh) | `./penguin.sh --run ubuntu --help` |
+| Post-installation: Fedora | [`scripts/post-install/fedora.sh`](scripts/post-install/fedora.sh) | `./penguin.sh --run fedora --help` |
+| Administration | [`scripts/administration/manage.sh`](scripts/administration/manage.sh) | `./penguin.sh --run admin --help` |
+| Services | [`scripts/services/manage.sh`](scripts/services/manage.sh) | `./penguin.sh --run services --help` |
+| Networking | [`scripts/networking/manage.sh`](scripts/networking/manage.sh) | `./penguin.sh --run network --help` |
+| Security | [`scripts/security/manage.sh`](scripts/security/manage.sh) | `./penguin.sh --run security --help` |
+| Monitoring | [`scripts/monitoring/manage.sh`](scripts/monitoring/manage.sh) | `./penguin.sh --run monitoring --help` |
+| Diagnostics | [`scripts/diagnostics/report.sh`](scripts/diagnostics/report.sh) | `./penguin.sh --run diagnostics --help` |
 
-The installer presents a plan and asks for `y` or `Y` before using sudo. Review the package manager's transaction prompt. `--upgrade` includes a system upgrade and requires a second confirmation, as does enabling RPM Fusion. Package defaults may start services or require Secure Boot enrollment. Penguin Scripts does not start services explicitly, create a system backup or roll back a partial transaction.
-
-Bash syntax, ShellCheck 0.11.0 and both [test suites](tests/) passed. Tests use release fixtures and simulate sudo, APT, DNF and Flatpak. The [Debian](https://deb.debian.org/debian/dists/trixie/), [Ubuntu](https://archive.ubuntu.com/ubuntu/dists/resolute/) and [Fedora](https://dl.fedoraproject.org/pub/fedora/linux/releases/45/Everything/x86_64/os/) indexes list the base catalog packages. APT dependency resolution succeeded without sudo for the desktop and server profiles and a custom selection of virtualization, containers and Flatpak on Debian and Ubuntu, using disposable local indexes and an empty package status file. Neither simulated server plan selected a graphical stack. Vendor indexes list the optional APT and RPM packages, and Flathub exposes metadata for the five configured apps. The desktop and server profiles passed on clean Debian, Ubuntu and Fedora guests. Privileged installation tests ran in disposable guests. Live transactions with optional third-party repositories and physical hardware remain outside this test matrix.
-
-## Project layout
-
-- [penguin.sh](penguin.sh) provides the menu and CLI.
-- [core/](core/) contains detection, validation, package operations, logging and file backups.
-- [scripts/post-install/](scripts/post-install/) contains the package catalogs and shared installer.
-- [docs/](docs/) contains legacy launchers and the Brazilian Portuguese guide.
-
-See the [roadmap](ROADMAP.md), [changelog](CHANGELOG.md) and [MIT license](LICENSE). AI assistance was used in implementation, documentation and validation.
-
-## Administration, services and monitoring
-
-The stable release adds modules for the remaining areas. Use `--list` and each module's `--help` to see all commands. For mutating commands in these modules, put `--dry-run` immediately before the action.
+Read-only or preview examples:
 
 ```bash
 ./penguin.sh --run admin storage
-./penguin.sh --run admin --dry-run group-add operators
-./penguin.sh --run admin backup ./config.conf ./existing-backups
 ./penguin.sh --run services plan nginx
-./penguin.sh --run services --dry-run install apache
 ./penguin.sh --run network profiles
-./penguin.sh --run network --dry-run vlan eth0 vlan20 20
 ./penguin.sh --run security --dry-run ssh-harden
 ./penguin.sh --run monitoring plan prometheus
 ./penguin.sh --run diagnostics report
 ```
 
-| Module | Workflow and limits |
+Example of direct module execution:
+
+```bash
+bash scripts/services/manage.sh plan nginx
+```
+
+In administration, service, network, security and monitoring modules, place `--dry-run` before a mutating action where supported. The detailed guide describes each module's operations and limits.
+
+The files `scripts/post-install/post-install.sh`, `scripts/post-install/repositories.sh` and the files under `core/` are shared libraries, not standalone commands. Legacy launchers `docs/ubuntu.sh` and `docs/fedora.sh` remain available.
+
+## Repository layout
+
+```text
+penguin-scripts/
+├── penguin.sh             # CLI / menu
+├── core/                  # Shared libraries / bibliotecas
+├── scripts/
+│   ├── post-install/      # Debian, Ubuntu, Fedora
+│   ├── administration/
+│   ├── services/
+│   ├── networking/
+│   ├── security/
+│   ├── monitoring/
+│   └── diagnostics/
+├── docs/
+│   ├── en/                # Detailed English guide
+│   ├── pt-BR/             # Documentação em português
+│   ├── ubuntu.sh          # Legacy launcher / atalho legado
+│   └── fedora.sh          # Legacy launcher / atalho legado
+├── tests/                 # Local checks and VM tests
+├── .github/               # Workflows and Dependabot
+├── README.md
+├── ROADMAP.md
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+└── LICENSE
+```
+
+## Safety and validation
+
+> [!IMPORTANT]
+> Review operations and maintain your own backups. The toolkit can install packages, modify configuration and affect services or connectivity. A preview is not a substitute for a VM test. There is no full system backup or automatic transaction rollback. Privileged configuration backups are stored under `/var/backups/penguin-scripts`.
+
+| v1.0.0 evidence | Result |
 | --- | --- |
-| Administration | Read or manage local accounts, groups, modes, packages, systemd services and disk usage. Backup and restore handle individual files. Scheduling creates a transient user timer, which can be lost at logout or reboot. Cleanup covers package caches and archived journal retention. |
-| Services | Install, inspect, validate, start and stop OpenSSH, Nginx, Apache, Samba, NFS, BIND, Kea, MariaDB, PostgreSQL, Docker and the Podman user socket. The toolkit uses distribution configuration. Populate site-specific DNS, DHCP, share and database settings first. Fedora PostgreSQL can require cluster initialization. |
-| Networking | Configure persistent NetworkManager profiles for IPv4, DNS, routes and VLANs. Existing profile files are backed up. Changes remain staged until activation, which can interrupt connectivity. WireGuard uses a trusted system `wg-quick` profile. Tailscale enrollment is interactive and leaves DNS and subnet routes disabled on connect. |
-| Security | Audit permission bits, local listening ports and systemd services. Back up firewall state and review which manager controls it before editing. SSH and Fail2ban drop-ins are validated before any operator reload. APT security updates use the host's unattended-upgrades policy. DNF selects security advisories. |
-| Monitoring and diagnostics | Install and inspect Prometheus, Node Exporter, Grafana and Zabbix. APT Grafana installation enables the signed vendor source after confirmation. Configure authentication, scrape targets, access controls and Zabbix database initialization before exposing services. Reports go to stdout. Review operational details before sharing them. |
+| [Compatibility — release commit](https://github.com/kayo-willian/penguin-scripts/actions/runs/48091690905) | Debian, Ubuntu and Fedora; Bash syntax, ShellCheck and 13 Bats tests |
+| [Clean post-installation VMs](https://github.com/kayo-willian/penguin-scripts/actions/runs/48083871364) | Six VMs, desktop and server profiles |
+| [Service VM tests](https://github.com/kayo-willian/penguin-scripts/actions/runs/48087714279) | OpenSSH, Nginx, SSH hardening, backup and recovery |
 
-System configuration backups are in the root-only directory `/var/backups/penguin-scripts`. Restore privileged configuration through the owning tool after reviewing the backup. Start commands affect the current runtime state. Distribution packages may enable or start services when installed.
+The VM matrices ran during stabilization on commits preceding the final tag; compatibility CI ran on the published commit. Physical hardware, real optional third-party repository transactions and every other privileged workflow were not exhaustively validated. Support is limited to the listed targets and architectures.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for compatibility checks, service VM tests, automated issue reporting and release criteria.
+## Documentation and maintenance
 
-v1.0.0 passed local ShellCheck, syntax checks, the smoke and post-installation suites, and 13 Bats tests. Live changes to firewalls, SSH, NetworkManager or production services were excluded from local testing. The [roadmap](ROADMAP.md) tracks remaining integration and stability checks.
+| Document | Contents |
+| --- | --- |
+| [Usage guide](docs/en/USAGE.md) | Profiles, repositories, commands and technical limits |
+| [Roadmap](ROADMAP.md) | Completed v1.0 scope |
+| [Changelog](CHANGELOG.md) | Release history |
+| [Contribution and maintenance](CONTRIBUTING.md) | Tests, automation and human review |
+| [GitHub Actions](https://github.com/kayo-willian/penguin-scripts/actions) | Results and ongoing maintenance |
+| [MIT license](LICENSE) | Terms of use |
+
+Dependabot proposes GitHub Actions updates; applicable workflow failures can open or update issues. AI-proposed changes require human review. AI assistance was used in implementation, documentation and validation.

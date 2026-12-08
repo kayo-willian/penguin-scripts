@@ -1,94 +1,205 @@
+<div align="center">
+
 # Penguin Scripts
 
-[English](../../README.md)
+**Minha central pessoal de scripts para GNU/Linux**
 
-Penguin Scripts é um toolkit em Bash para automação e administração de sistemas GNU/Linux. A v1.0.0 inclui perfis de pós-instalação e módulos de administração, serviços, rede, segurança e diagnóstico.
+Pós-instalação · Administração · Serviços · Redes · Segurança · Monitoramento
 
-| Distribuição-alvo | Arquitetura conferida nos índices de pacotes |
-| --- | --- |
-| Debian 13 (Trixie) | amd64 |
-| Ubuntu 26.04 LTS (Resolute) | amd64 |
-| Fedora 45 | x86_64 em edições com DNF |
+[![Release](https://img.shields.io/github/v/release/kayo-willian/penguin-scripts?style=flat-square)](https://github.com/kayo-willian/penguin-scripts/releases/latest)
+[![Compatibility](https://github.com/kayo-willian/penguin-scripts/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kayo-willian/penguin-scripts/actions/workflows/ci.yml)
+[![Bash](https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white)](../../penguin.sh)
+[![License: MIT](https://img.shields.io/badge/License-MIT-2563EB?style=flat-square)](../../LICENSE)
 
-## Início rápido
+[English](../../README.md) · **Português (Brasil)**
 
-Instale Git e Bash pelo gerenciador da distribuição, se necessário. Clone e execute como usuário comum. A instalação de pacotes do sistema exige sudo, APT ou DNF e acesso aos repositórios selecionados. Algumas categorias no Ubuntu podem exigir Universe ou Multiverse habilitados.
+</div>
+
+## Sobre
+
+O Penguin Scripts é um **projeto pessoal e de código aberto**. Reúne scripts que preparo para reutilizar nos meus próprios computadores, servidores e ambientes de laboratório GNU/Linux, em vez de repetir configurações manualmente. O código é compartilhado sob a licença MIT para consulta, adaptação e uso por outras pessoas.
+
+Não é uma solução corporativa de gerenciamento nem promete compatibilidade universal. Revise as operações antes de executá-las, especialmente em sistemas com dados importantes.
+
+## Distribuições-alvo
+
+| Distribuição | Arquitetura | Script de pós-instalação |
+| --- | --- | --- |
+| Debian 13 (Trixie) | amd64 | [debian.sh](../../scripts/post-install/debian.sh) |
+| Ubuntu 26.04 LTS (Resolute) | amd64 | [ubuntu.sh](../../scripts/post-install/ubuntu.sh) |
+| Fedora 45 (edições com DNF) | x86_64 | [fedora.sh](../../scripts/post-install/fedora.sh) |
+
+A [v1.0.0](https://github.com/kayo-willian/penguin-scripts/releases/tag/v1.0.0) é a primeira versão estável. Perfis desktop e servidor foram testados em VMs limpas das três distribuições. Consulte os limites da validação abaixo.
+
+## Começando do zero
+
+### 1. Instale os requisitos
+
+Em um terminal, execute apenas o comando correspondente à sua distribuição. É necessário acesso à internet e, para instalação de pacotes e mudanças administrativas, uma conta com acesso ao sudo.
+
+**Debian / Ubuntu**
+
+```bash
+sudo apt update
+sudo apt install git bash
+```
+
+**Fedora**
+
+```bash
+sudo dnf install git bash
+```
+
+### 2. Clone o repositório
 
 ```bash
 git clone https://github.com/kayo-willian/penguin-scripts.git
 cd penguin-scripts
-./penguin.sh
-./penguin.sh --system
-./penguin.sh --list
-./penguin.sh --run auto --help
-./penguin.sh --run auto --profile desktop --dry-run
-./penguin.sh --run debian --profile server
-./penguin.sh --run ubuntu --category development --category containers --dry-run
-./penguin.sh --run fedora --category multimedia --repo rpmfusion --dry-run
 ```
 
-`auto` escolhe o módulo pela distribuição detectada. Os módulos nomeados também conferem a versão e arquitetura em execução. Para executar diretamente, use, por exemplo, `bash scripts/post-install/debian.sh` com as mesmas opções. Os comandos anteriores, `bash docs/ubuntu.sh` e `bash docs/fedora.sh`, abrem a seleção de perfil e aceitam as mesmas opções.
+Para usar exatamente o código da release validada, em vez da main atual, execute opcionalmente:
 
-## Perfis e categorias
+```bash
+git checkout v1.0.0
+```
 
-| Perfil | Categorias |
+Todos os comandos seguintes partem da raiz do repositório.
+
+### 3. Confira o ambiente e abra o menu
+
+```bash
+./penguin.sh --version
+./penguin.sh --system
+./penguin.sh --list
+./penguin.sh
+```
+
+Os executáveis já possuem permissão de execução no Git. Se necessário, use `bash penguin.sh` no lugar de `./penguin.sh`. Não execute todo o toolkit com sudo: os módulos solicitam privilégios quando necessário. O menu permite escolher o perfil de pós-instalação; as demais opções exibem a ajuda de cada módulo.
+
+### 4. Execute o instalador correto
+
+Primeiro, simule a instalação:
+
+```bash
+./penguin.sh --run auto --profile desktop --dry-run
+```
+
+Para aplicar, revise a lista e remova `--dry-run`. Se preferir executar o script diretamente, escolha **somente** a linha da sua distribuição:
+
+```bash
+# Debian 13
+bash scripts/post-install/debian.sh --profile desktop
+
+# Ubuntu 26.04 LTS
+bash scripts/post-install/ubuntu.sh --profile desktop
+
+# Fedora 45
+bash scripts/post-install/fedora.sh --profile desktop
+```
+
+Troque `desktop` por `server` para um servidor, ou use `--profile custom` para selecionar as categorias. A escolha automática `--run auto` detecta a distribuição; os instaladores nomeados validam a versão e arquitetura. A atualização completa do sistema é opcional (`--upgrade`).
+
+## Perfis e integrações
+
+| Perfil | Finalidade |
 | --- | --- |
-| `desktop` | Ferramentas essenciais (`essential`), administração (`administration`), redes e diagnóstico (`networking`), desenvolvimento (`development`), segurança (`security`), aplicativos de desktop (`desktop`) e multimídia (`multimedia`). |
-| `server` | `essential`, `administration` e `networking`. Omite recomendações do APT e dependências fracas do DNF. |
-| `custom` | Qualquer uma das categorias anteriores, além de virtualização (`virtualization`), containers (`containers`) e Flatpak (`flatpak`). |
+| `desktop` | Essenciais, administração, redes, desenvolvimento, segurança, aplicativos gráficos e multimídia |
+| `server` | Essenciais, administração e redes; sem recomendações APT ou dependências fracas DNF |
+| `custom` | Seleção por categoria, incluindo virtualização, containers e Flatpak |
 
-Repita `--category NOME` para escolher mais de uma categoria. Categorias informadas na CLI selecionam o perfil `custom` por padrão. Sem perfil ou categorias, o instalador pede a seleção do perfil. Deixe a seleção em branco ou encerre a entrada para cancelar. `--dry-run` mostra o plano sem executar sudo, atualizar índices, configurar repositórios ou instalar pacotes.
+```bash
+./penguin.sh --run auto --category development --category containers --dry-run
+```
 
-## Repositórios opcionais
+As integrações Docker, Tailscale, VS Code, Mullvad Browser e RPM Fusion (somente Fedora) são opcionais. Flatpak/Flathub também é opcional. Consulte o [guia completo](USAGE.md) para categorias, repositórios, requisitos e exemplos.
 
-- Repita `--repo docker`, `--repo tailscale`, `--repo vscode` ou `--repo mullvad` para habilitar o repositório do fornecedor e instalar seus pacotes. Integrações gráficas ficam indisponíveis no perfil servidor.
-- No Fedora, `--repo rpmfusion` adiciona codecs para `multimedia` e pacotes do VirtualBox para `virtualization`, conforme a seleção. O plano padrão do Fedora usa FFmpeg Free. A integração com RPM Fusion não força a substituição do FFmpeg.
-- A categoria `flatpak` instala o Flatpak e habilita o Flathub com assinatura para o usuário atual. Antes de adicionar o remoto quando já existe uma configuração do Flatpak, o instalador copia o arquivo para `${XDG_STATE_HOME:-$HOME/.local/state}/penguin-scripts/backups`.
+## Catálogo de scripts
 
-As integrações APT usam uma chave exclusiva por fonte. O DNF verifica as assinaturas dos pacotes e usa as chaves do RPM Fusion distribuídas pelo pacote `distribution-gpg-keys` do Fedora. Arquivos de fontes APT e DNF existentes são preservados. Se um pacote não tiver candidato, revise as fontes existentes e as que foram desabilitadas manualmente. As integrações APT externas exigem que `curl` já esteja instalado.
+Cada módulo pode ser chamado pela CLI ou executado diretamente com Bash. Clique no caminho para consultar o código.
 
-## Segurança e validação da pós-instalação
+| Área | Arquivo | Comando de ajuda |
+| --- | --- | --- |
+| Pós-instalação: Debian | [`scripts/post-install/debian.sh`](../../scripts/post-install/debian.sh) | `./penguin.sh --run debian --help` |
+| Pós-instalação: Ubuntu | [`scripts/post-install/ubuntu.sh`](../../scripts/post-install/ubuntu.sh) | `./penguin.sh --run ubuntu --help` |
+| Pós-instalação: Fedora | [`scripts/post-install/fedora.sh`](../../scripts/post-install/fedora.sh) | `./penguin.sh --run fedora --help` |
+| Administração | [`scripts/administration/manage.sh`](../../scripts/administration/manage.sh) | `./penguin.sh --run admin --help` |
+| Serviços | [`scripts/services/manage.sh`](../../scripts/services/manage.sh) | `./penguin.sh --run services --help` |
+| Redes | [`scripts/networking/manage.sh`](../../scripts/networking/manage.sh) | `./penguin.sh --run network --help` |
+| Segurança | [`scripts/security/manage.sh`](../../scripts/security/manage.sh) | `./penguin.sh --run security --help` |
+| Monitoramento | [`scripts/monitoring/manage.sh`](../../scripts/monitoring/manage.sh) | `./penguin.sh --run monitoring --help` |
+| Diagnóstico | [`scripts/diagnostics/report.sh`](../../scripts/diagnostics/report.sh) | `./penguin.sh --run diagnostics --help` |
 
-O instalador apresenta um plano e pede `y` ou `Y` antes de usar sudo. Revise a transação no gerenciador de pacotes. A opção `--upgrade` inclui uma atualização do sistema e exige uma segunda confirmação, assim como habilitar o RPM Fusion. Alguns pacotes podem iniciar serviços ou exigir cadastro de chaves no Secure Boot. O Penguin Scripts não inicia serviços explicitamente, cria backup do sistema ou desfaz uma transação parcial.
-
-A sintaxe Bash, o ShellCheck 0.11.0 e as duas [suítes de testes](../../tests/) passaram. Os testes usam arquivos de distribuição de teste e simulam sudo, APT, DNF e Flatpak. Os índices do [Debian](https://deb.debian.org/debian/dists/trixie/), [Ubuntu](https://archive.ubuntu.com/ubuntu/dists/resolute/) e [Fedora](https://dl.fedoraproject.org/pub/fedora/linux/releases/45/Everything/x86_64/os/) listam os pacotes dos catálogos. A resolução de dependências do APT passou sem sudo para os perfis desktop e servidor e para uma seleção customizada de virtualização, containers e Flatpak no Debian e no Ubuntu, usando índices locais descartáveis e um estado de pacotes vazio. Nenhum plano servidor simulado selecionou uma pilha gráfica. Os índices dos fornecedores listam os pacotes opcionais APT e RPM, e o Flathub disponibiliza metadados dos cinco aplicativos configurados. Os perfis desktop e servidor passaram em convidados limpos Debian, Ubuntu e Fedora. Os testes de instalação privilegiada foram executados em VMs descartáveis. Transações reais com repositórios opcionais de terceiros e hardware físico ficam fora dessa matriz.
-
-## Estrutura do projeto
-
-- [penguin.sh](../../penguin.sh) fornece o menu e a CLI.
-- [core/](../../core/) reúne detecção, validação, operações de pacotes, logs e backup de arquivos.
-- [scripts/post-install/](../../scripts/post-install/) reúne os catálogos e o instalador compartilhado.
-- [docs/](../../docs/) contém os atalhos legados e este guia.
-
-Consulte o [roadmap](ROADMAP.md), o [histórico de alterações](CHANGELOG.md) e a [licença MIT](../../LICENSE). Houve assistência de IA na implementação, documentação e validação.
-
-## Administração, serviços e monitoramento
-
-A versão estável adiciona módulos para as áreas restantes. Use `--list` e o `--help` de cada módulo para ver todos os comandos. Em operações que alteram o sistema, coloque `--dry-run` imediatamente antes da ação.
+Exemplos de consulta ou simulação:
 
 ```bash
 ./penguin.sh --run admin storage
-./penguin.sh --run admin --dry-run group-add operadores
-./penguin.sh --run admin backup ./config.conf ./backups-existentes
 ./penguin.sh --run services plan nginx
-./penguin.sh --run services --dry-run install apache
 ./penguin.sh --run network profiles
-./penguin.sh --run network --dry-run vlan eth0 vlan20 20
 ./penguin.sh --run security --dry-run ssh-harden
 ./penguin.sh --run monitoring plan prometheus
 ./penguin.sh --run diagnostics report
 ```
 
-| Módulo | Fluxo e limites |
+Exemplo de execução direta de um módulo:
+
+```bash
+bash scripts/services/manage.sh plan nginx
+```
+
+Nos módulos administrativos, de serviços, rede, segurança e monitoramento, coloque `--dry-run` antes da ação quando ela modificar o sistema. O guia detalhado explica as operações e limites de cada módulo.
+
+Os arquivos `scripts/post-install/post-install.sh`, `scripts/post-install/repositories.sh` e os arquivos de `core/` são bibliotecas compartilhadas, não comandos independentes. Os atalhos antigos `docs/ubuntu.sh` e `docs/fedora.sh` continuam disponíveis.
+
+## Estrutura do repositório
+
+```text
+penguin-scripts/
+├── penguin.sh             # CLI / menu
+├── core/                  # Shared libraries / bibliotecas
+├── scripts/
+│   ├── post-install/      # Debian, Ubuntu, Fedora
+│   ├── administration/
+│   ├── services/
+│   ├── networking/
+│   ├── security/
+│   ├── monitoring/
+│   └── diagnostics/
+├── docs/
+│   ├── en/                # Detailed English guide
+│   ├── pt-BR/             # Documentação em português
+│   ├── ubuntu.sh          # Legacy launcher / atalho legado
+│   └── fedora.sh          # Legacy launcher / atalho legado
+├── tests/                 # Local checks and VM tests
+├── .github/               # Workflows and Dependabot
+├── README.md
+├── ROADMAP.md
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+└── LICENSE
+```
+
+## Segurança e validação
+
+> [!IMPORTANT]
+> Revise as operações e mantenha backups próprios. O toolkit pode instalar pacotes, alterar configurações e afetar serviços ou conectividade. Uma simulação não substitui um teste em VM. Não há backup integral nem rollback automático de transações. Backups privilegiados de configuração ficam em `/var/backups/penguin-scripts`.
+
+| Evidência da v1.0.0 | Resultado |
 | --- | --- |
-| Administração | Consulte ou gerencie contas locais, grupos, modos de acesso, pacotes, serviços systemd e uso de disco. Backup e restauração operam em arquivos individuais. O agendamento usa um timer transitório de usuário, que pode desaparecer ao sair da sessão ou reiniciar. A limpeza cobre cache de pacotes e retenção do journal arquivado. |
-| Serviços | Instale, consulte, valide, inicie e pare OpenSSH, Nginx, Apache, Samba, NFS, BIND, Kea, MariaDB, PostgreSQL, Docker e o socket de usuário do Podman. O toolkit usa a configuração da distribuição. Prepare antes os parâmetros locais de DNS, DHCP, compartilhamento e banco de dados. PostgreSQL no Fedora pode exigir inicialização do cluster. |
-| Rede | Configure perfis persistentes do NetworkManager para IPv4, DNS, rotas e VLANs. O módulo faz backup dos perfis existentes. As mudanças ficam preparadas até a ativação, que pode interromper a conexão. WireGuard usa um perfil confiável de `wg-quick` do sistema. O Tailscale pede autenticação e conecta sem aceitar DNS ou rotas de sub-rede. |
-| Segurança | Audite permissões, portas locais em escuta e serviços systemd. Faça backup do estado do firewall e confirme qual gerenciador o controla antes de editar. Os arquivos de SSH e Fail2ban passam por validação antes de uma recarga pelo operador. No APT, a atualização segue a política do unattended-upgrades local. O DNF seleciona os avisos de segurança. |
-| Monitoramento e diagnóstico | Instale e consulte Prometheus, Node Exporter, Grafana e Zabbix. A instalação de Grafana via APT habilita a fonte assinada do fornecedor após confirmação. Configure autenticação, coleta, controle de acesso e inicialização do banco Zabbix antes de expor serviços. Os relatórios saem em stdout. Revise detalhes operacionais antes de compartilhar. |
+| [Compatibilidade — commit da release](https://github.com/kayo-willian/penguin-scripts/actions/runs/48091690905) | Debian, Ubuntu e Fedora; sintaxe Bash, ShellCheck e 13 testes Bats |
+| [Pós-instalação em VMs limpas](https://github.com/kayo-willian/penguin-scripts/actions/runs/48083871364) | Seis VMs, perfis desktop e servidor |
+| [Testes de serviços em VMs](https://github.com/kayo-willian/penguin-scripts/actions/runs/48087714279) | OpenSSH, Nginx, hardening, backup e recuperação de SSH |
 
-Os backups de configuração do sistema ficam em `/var/backups/penguin-scripts`, com acesso de root. Revise o backup e use a ferramenta responsável para restaurar uma configuração privilegiada. Iniciar um serviço altera seu estado atual. Os pacotes da distribuição podem habilitar ou iniciar serviços durante a instalação.
+As matrizes de VMs foram executadas durante a estabilização, em commits anteriores à tag final; o CI de compatibilidade foi executado no commit publicado. Hardware físico, transações reais com repositórios opcionais de terceiros e todos os demais fluxos privilegiados não foram integralmente validados. O suporte é limitado às arquiteturas e distribuições indicadas.
 
-O [guia de contribuição](CONTRIBUTING.md) descreve as verificações de compatibilidade, os testes em VMs, as issues automáticas e os critérios de publicação.
+## Documentação e manutenção
 
-A v1.0.0 passou localmente pelo ShellCheck, pela verificação de sintaxe, pelas suítes de verificação e de pós-instalação e pelos 13 testes Bats. Alterações reais em firewalls, SSH, NetworkManager e serviços de produção ficaram fora dos testes locais. O [roadmap](ROADMAP.md) acompanha as validações de integração e estabilidade pendentes.
+| Documento | Conteúdo |
+| --- | --- |
+| [Guia de uso](USAGE.md) | Perfis, repositórios, comandos e limites técnicos |
+| [Roadmap](ROADMAP.md) | Escopo concluído da v1.0 |
+| [Changelog](CHANGELOG.md) | Histórico das versões |
+| [Contribuição e manutenção](CONTRIBUTING.md) | Testes, automações e revisão humana |
+| [GitHub Actions](https://github.com/kayo-willian/penguin-scripts/actions) | Resultados e manutenção contínua |
+| [Licença MIT](../../LICENSE) | Termos de uso |
+
+Dependabot propõe atualizações de GitHub Actions; falhas dos workflows aplicáveis podem abrir ou atualizar issues. Alterações propostas por agentes de IA exigem revisão humana. Houve assistência de IA na implementação, documentação e validação do projeto.
