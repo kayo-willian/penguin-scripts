@@ -86,3 +86,18 @@ validate_service() {
 validate_positive() {
     [[ $1 =~ ^[1-9][0-9]{0,8}$ ]] || die 2 "Expected a positive integer: $1"
 }
+
+# Store privileged configuration and state under a root-only directory.
+admin_backup_dir() {
+    admin mkdir -p -m 0700 -- /var/backups/penguin-scripts
+    admin mktemp -d -- /var/backups/penguin-scripts/backup.XXXXXXXX
+}
+
+admin_backup() {
+    local target=$1 destination
+    if ! admin test -e "$target" && ! admin test -L "$target"; then return 0; fi
+    [[ $target == /* ]] || die 2 'Expected an absolute backup path.'
+    destination=$(admin_backup_dir)
+    admin cp -a -- "$target" "$destination/"
+    log INFO "Backup saved at $destination"
+}
