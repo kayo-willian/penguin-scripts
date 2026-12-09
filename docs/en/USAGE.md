@@ -85,6 +85,14 @@ See [CONTRIBUTING.md](../../CONTRIBUTING.md) for compatibility checks, service V
 v1.0.0 passed local ShellCheck, syntax checks, the smoke and post-installation suites, and 13 Bats tests. Live changes to firewalls, SSH, NetworkManager or production services were excluded from local testing. The [roadmap](../../ROADMAP.md) records the completed scope and stable release evidence.
 
 
+## Troubleshooting a failed operation
+
+- Confirm the detected distribution, version and architecture with `./penguin.sh --system`; do not substitute another distribution's package manager.
+- Repeat a supported mutating command with `--dry-run` in the documented position to inspect the plan. Do not rerun an interrupted package transaction blindly; first inspect the package manager's own error and recovery guidance.
+- For a failed service, inspect `systemctl status SERVICE` and `journalctl -u SERVICE -b` using the actual systemd unit name.
+- For remote network or firewall changes, keep console access available before applying changes. A preview does not guarantee that connectivity will survive activation.
+- Redact hostnames, addresses, credentials and other sensitive details before sharing logs.
+
 ## Standalone scripts
 
 To run a single file, see the [standalone guide](../../standalone/README.md). No toolkit clone is required.
