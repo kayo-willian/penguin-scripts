@@ -33,3 +33,5 @@ Review the [roadmap](ROADMAP.md) and resolve open stability items. Check the exa
 ## Standalone maintenance
 
 Edit the canonical modules or `tools/generate-standalone.mjs`, not generated copies. With Node.js in the development environment, run `node tools/generate-standalone.mjs` and `node tools/generate-standalone.mjs --check` from the root. Run `bash tests/standalone.sh` for syntax, help and isolated preview checks. End users need neither Node.js nor test tools.
+
+Before submitting a standalone change, inspect `git diff --stat` and `git diff -- standalone/` after regeneration. Include the canonical source and regenerated output in the same change. If regeneration touches unrelated scripts, investigate the cause rather than editing generated files manually. Report which checks actually ran.
