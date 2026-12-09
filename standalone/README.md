@@ -42,6 +42,12 @@ Review all changes before applying them; use a VM for unfamiliar privileged oper
 
 Revise mudanças antes de aplicá-las; use uma VM para operações privilegiadas desconhecidas. Os scripts instalam pacotes e gerenciam o estado dos serviços, não configurações completas de produção. A simulação apresenta mudanças planejadas; ações de consulta podem acessar o sistema. Alterações de firewall e rede podem interromper a conexão. Não há rollback integral do sistema. A edição standalone deriva do toolkit estável, mas não integra a tag original v1.0.0.
 
+## Reproducible downloads / Downloads reproduzíveis
+
+The examples use the moving `main` branch. For a reproducible download, open the chosen standalone file on GitHub, press `y` to select its commit permalink, and use Raw to download that exact revision. Record the commit SHA alongside the script. The original v1.0.0 tag does not contain standalone files.
+
+Os exemplos usam a branch `main`, que pode mudar. Para reproduzir um download, abra o arquivo no GitHub, pressione `y` para obter o link permanente do commit e use Raw para baixar aquela revisão. Registre o SHA do commit junto ao script. A tag v1.0.0 original não contém os arquivos standalone.
+
 ## Maintenance / Manutenção
 
 Generated from the canonical modules / Gerados a partir dos módulos originais:
