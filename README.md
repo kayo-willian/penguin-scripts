@@ -15,6 +15,8 @@ Post-installation · Administration · Services · Networking · Security · Mon
 
 </div>
 
+[Getting started](#getting-started-from-scratch) · [Standalone scripts](#standalone-scripts) · [Safety and validation](#safety-and-validation)
+
 ## About
 
 Penguin Scripts is a **personal, open-source project**. It collects scripts I prepare for reuse on my own GNU/Linux workstations, servers and lab environments instead of repeating manual configuration. The code is shared under the MIT license for others to inspect, adapt and use.
